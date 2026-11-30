@@ -1,0 +1,109 @@
+================================================================================
+ROTAGUARD AI — SÜRÜM NOTLARI (DEĞİŞİKLİK GÜNLÜĞÜ)
+Kural: Yeni sürümler dosyanın üstüne veya altına kronolojik olarak eklenir;
+önceki sürüm kayıtları asla silinmez veya üzerine yazılmaz.
+================================================================================
+
+Sürüm: V.1.0.1
+Tarih: 2026-11-30
+Durum: İlk Tam İşlevsel Akademik & Kurumsal Prototip Sürümü
+
+[EKLENEN ÖZELLİKLER]
+- Kurumsal koyu lacivert kontrol merkezi tasarım sistemi (React, TypeScript, Vite, Tailwind CSS v4, Lucide ikonları).
+- 7 tam işlevsel Türkçe modül:
+  1. Operasyon Merkezi (Overview): SQLite tabanlı 5 KPI kartı, Recharts performans, risk dağılımı ve gecikme nedenleri grafikleri, son uyarılar ve AI önerileri.
+  2. Sevkiyat Yönetimi: Tam CRUD (ekleme, düzenleme, onaylı silme), arama, çoklu filtre, hızlı araç/sürücü ekleme, detay modalı ve anlık risk analizi.
+  3. Yapay Zekâ Risk Analizi: Gemini'den bağımsız şeffaf deterministik risk motoru, yapılandırılabilir eşik/ağırlık ayarları (SQLite RiskConfig) ve interaktif senaryo simülatörü.
+  4. Yapay Zekâ Operasyon Önerileri: Canlı n8n + Gemini tetikleme, kaynak ayrımı (Canlı n8n+Gemini vs Simülasyon Örneği) ve insan operatör onay/red/uygulama akışı.
+  5. Canlı Lojistik Haritası: Leaflet interaktif Türkiye haritası, risk renkli işaretçiler (yeşil/turuncu/kırmızı), koridor çizimi, koyu/OSM katman geçişi ve açık simülasyon konum bildirimi.
+  6. Analitik ve Raporlama: Tarih, risk ve veri kaynağı filtreleri, gerçek veritabanı trend grafikleri ve Windows Excel uyumlu UTF-8 BOM CSV dışa aktarımı.
+  7. Uyarı Merkezi: 5 uyarı tipi için SQLite geçmişi, filtreleme, tekil/toplu incelendi işaretleme ve inceleme notları.
+- SQLite + Prisma ORM normalleştirilmiş veritabanı şeması ve ilk SQL migrasyonu (Vehicle, Driver, Shipment, RiskAnalysis, OperationalAlert, AIRecommendation, RiskConfig).
+- 16 gerçekçi Türkiye lojistik demo senaryosu ve kullanıcı kayıtlarını koruyan güvenli demo sıfırlama mekanizması.
+- İçe aktarılabilir n8n iş akışı JSON dosyası (n8n/rotaguard-ai-workflow.json) ve teknik şartname.
+- metin/ klasörü altında tüm proje dokümantasyonu ve Windows kurulum kılavuzu (README.md).
+
+[DEĞİŞTİRİLEN ÖZELLİKLER]
+- İlk temel sürüm olduğu için önceki bir sürümden taşınan değişiklik bulunmamaktadır.
+
+[DÜZELTİLEN HATALAR]
+- Frontend Vite eklenti bağımlılığı (@vitejs/plugin-react) eksikliği üretim derlemesi sırasında tespit edilerek giderildi.
+- Windows PowerShell betik yürütme politikası engeli için kurulum dokümantasyonunda npm.cmd / npx.cmd kullanım notu eklendi.
+- Koyu harita katmanında harici API anahtarı gerektiren Carto altlığı yerine API anahtarsız koyu filtreli OpenStreetMap altlığına geçildi ve yan listeden seçimde Leaflet açılır penceresi senkronize edildi.
+- Tailwind v4 bileşen katmanı (@layer components) düzenlemesiyle arama kutusu simge boşluğu, satır içi filtre hizalaması ve sağ alt toast bildirim konumu düzeltildi.
+
+[TEKNİK DEĞİŞİKLİKLER]
+- Backend Express + TypeScript REST API katmanı Zod girdi doğrulama ve merkezi hata zarfı ile yapılandırıldı.
+- Vitest + Supertest ile 8 birim ve API entegrasyon testi eklendi ve doğrulandı.
+- Erişilebilirlik standartları için yerel <dialog> modalları, @container duyarlı veri tabloları, :user-invalid form doğrulaması ve popover="manual" bildirim bölgesi uygulandı.
+
+--------------------------------------------------------------------------------
+
+Sürüm: V.1.0.2
+Tarih: 2026-11-30
+Durum: Teknik Denetim ve Tek Kaynaklı Sözleşme (KONTRAT.md) Fazı
+
+[YAPILAN TEKNİK DENETİM]
+- Çalışma dizini (<PROJECT_ROOT>) doğrulandı; mevcut kodlar, SQLite veritabanı ve demo kayıtları korunarak tüm frontend, backend, veritabanı, risk motoru ve n8n otomasyon katmanları incelendi.
+- Kurulu paket sürümleri, 26 REST API uç noktası, 7 Prisma veritabanı modeli ve 16 simülasyon demo sevkiyatı gerçek dosya ve salt-okunur veritabanı sorgularıyla doğrulandı.
+- Git (2.56.0.windows.4) erişilebilirliği doğrulandı; direktif gereği GitHub deposu oluşturulmadı ve push yapılmadı.
+
+[OLUŞTURULAN BELGELER]
+- Proje kök dizininde 21 bölümlü tek kaynaklı teknik sözleşme dosyası oluşturuldu: KONTRAT.md
+
+[DOĞRULANAN TEST SONUÇLARI]
+- BAŞARILI: Backend TypeScript kontrolü (tsc --noEmit — 0 hata).
+- BAŞARILI: Frontend TypeScript kontrolü (tsc --noEmit — 0 hata).
+- BAŞARILI: Backend üretim derlemesi (tsc) ve Frontend production build (vite build).
+- BAŞARILI: Risk motoru birim testleri (4/4 geçti) ve izole SQLite kopyası üzerinde API entegrasyon testleri (4/4 geçti).
+- BAŞARILI: Prisma migration durumu (20261130134721_init — şema güncel), SQLite veri kalıcılığı (16 sevkiyat, 16 araç, 16 sürücü, 17 risk analizi, 22 uyarı, 4 simülasyon önerisi), n8n JSON syntax kontrolü (7 düğüm) ve Windows üzerinde canlı sunucu kontrolü (3001 & 5173 HTTP 200).
+- TEST EDİLEMEDİ: Otomatik frontend bileşen / E2E test paketi (henüz kurulmadı).
+- GERÇEK ENTEGRASYON GEREKLİ: Canlı n8n Webhook ve Google Gemini API uçtan uca yürütmesi (N8N_WEBHOOK_URL boş; canlı anahtarla doğrulanmadı).
+
+[BELİRLENEN EKSİKLİKLER]
+- Risk motorunda sürücü 4,5 saat sürüş / 45 dakika zorunlu mola (takograf) kuralı henüz uygulanmamıştır.
+- api.integration.test.ts varsayılan olarak geliştirme veritabanı (dev.db) üzerinde çalışmakta ve /api/demo/reset çağırmaktadır; izole test.db ayrımı gereklidir.
+- RG-2026-1010 kaydında risk skoru 29 (Düşük Risk) iken durumun AT_RISK atanması gibi sınır durum tutarlılığı gözden geçirilmelidir.
+- Mock n8n, alertService, risk/alerts/recommendations rotaları ve frontend için otomatik test kapsamı eksiktir.
+- Kimlik doğrulama/RBAC, API rate-limiting, sevkiyat listesi sayfalama, URL yönlendirme ve Vite kod bölme (>500 kB chunk uyarısı) henüz uygulanmamıştır.
+- V.1.0.3 (iyileştirme fazı) ve V.1.0.4 (GitHub Open Source Integration: Public, MIT, rotaguard-ai) sonraki fazlar olarak KONTRAT.md içinde planlandı.
+
+--------------------------------------------------------------------------------
+
+Sürüm: V.1.0.3
+Tarih: 2026-11-30
+Durum: Risk Motoru (RG-RISK-1.1), Test İzolasyonu ve Kalite İyileştirme Fazı
+
+[RG-RISK-1.1 DEĞİŞİKLİKLERİ]
+- Sürücü 4,5 saat (270 dk) kesintisiz sürüş / 45 dakika zorunlu mola kuralı deterministik olarak riskEngine.ts içine eklendi (calculateDriverBreakSchedule).
+- Prisma şemasına geriye dönük güvenli (veri kayıpsız) migrasyon ile Driver.currentContinuousDrivingMin, Shipment.driverContinuousDrivingMin, RiskAnalysis.driverContinuousDrivingMin, RiskAnalysis.mandatoryBreakMinutes ve RiskAnalysis.requiredBreakCount alanları eklendi (20261130143444_add_driver_break_tracking).
+- Eksik/belirsiz sürüş sürelerinin sessizce 0 kabul edilmesi engellendi; veri kaynağı EXPLICIT, ESTIMATED_FROM_DEPARTURE, NOT_STARTED veya MISSING_UNREPORTED olarak açıkça raporlanır.
+- Tekrar eden uzun rota molaları (4,5 saatlik her blok için 45 dk) çift sayım olmadan ETA ve risk puanına (0–100 sınırında) yansıtıldı; Gemini yanıtlarının sayısal skoru değiştirememesi korundu.
+- Sevkiyat formu, detay modalı ve Risk Simülatörü ekranlarına kesintisiz sürüş süresi, zorunlu mola süresi, yolculuk süresine mola etkisi ve mola kuralı durumu göstergeleri eklendi.
+
+[TEST VERİTABANI İZOLASYONU]
+- Vitest yapılandırması (backend/vitest.config.ts), globalSetup.ts (test.db oluşturma, prisma migrate deploy, bitişte temizlik) ve testEnv.ts eklendi.
+- env.ts ve prisma.ts içinde test çalışma anında dev.db kullanımını teknik olarak engelleyen assertSafeDatabaseUrlForRuntime koruması eklendi.
+- SQLite PRAGMA database_list ile Prisma bağlantısının gerçekte test.db üzerinde çalıştığı ve dev.db dosyasının değişmediği otomatik testle doğrulandı.
+
+[RİSK / DURUM TUTARLILIĞI DÜZELTMELERİ]
+- Operasyonel durum (status), risk puanı (riskScore), risk seviyesi (riskLevel) ve teslimat gecikme durumu (deliveryDelayStatus: ON_TIME | MINOR_DELAY | DELAYED) birbirinden net biçimde ayrıldı.
+- LOW riskli bir sevkiyatın (örn. RG-2026-1010 sınır örneği) AT_RISK durumuna geçmesi engellendi; AT_RISK yalnızca HIGH risk veya MEDIUM risk + >=15 dk gecikme / acil zorunlu mola koşuluna bağlandı.
+
+[YENİ TESTLER]
+- Toplam 6 test dosyasında 38/38 test geçti (önceki 8 testten 38 teste çıkarıldı):
+  - riskEngine.test.ts (13 test — 6 zorunlu mola senaryosu, 269/270 dk sınır değerleri, eksik veri, determinizm, LOW/AT_RISK tutarlılığı)
+  - testDbIsolation.test.ts (3 test — PRAGMA database_list, dev.db engel testi, dev.db mtime koruması)
+  - alertService.test.ts (2 test — 4 alarm tipi üretimi, tekrar engelleme, teslim/iptal atlama)
+  - n8nService.test.ts (8 mock birim testi — yapılandırılmamış, geçersiz URL, 200 sağlık, geçerli JSON + API başlığı + riskScore sızmama, HTTP 500, geçersiz JSON, şema hatası, erişilemez/zaman aşımı)
+  - routes.extended.test.ts (7 test — risk.routes, alerts.routes, recommendations.routes, 400/404 hata senaryoları, Prisma errorHandler)
+  - api.integration.test.ts (5 test — V.1.0.3 health, dashboard, LOW/AT_RISK tutarlılığı, tam CRUD + RG-RISK-1.1 + demo/reset, CSV export)
+
+[FRONTEND PERFORMANS VE YÖNLENDİRME İYİLEŞTİRMELERİ]
+- Tüm 7 modül ve ShipmentDetailModal React.lazy + Suspense ile tembel yüklemeye geçirildi; Vite manualChunks (react-vendor, charts-vendor, map-vendor, icons-vendor) ile başlangıç ana paketi 874.68 kB'den 27.93 kB'ye (gzip 8.94 kB) düşürüldü ve >500 kB derleme uyarısı eşik artırılmadan tamamen giderildi.
+- Bağımlılıksız History API URL yönlendirmesi (/operasyon, /sevkiyatlar, /risk-analizi, /ai-onerileri, /harita, /raporlar, /uyarilar) ve bilinmeyen URL'ler için kontrollü 404 ekranı eklendi.
+
+[BİLİNEN EKSİKLİKLER]
+- Canlı n8n + Google Gemini uçtan uca entegrasyonu kullanıcının kendi n8n/GEMINI_API_KEY ortamında doğrulanmayı beklemektedir (mock birim testleri canlı Gemini yerine geçmez).
+- Otomatik frontend bileşen / Playwright E2E test paketi, kullanıcı kimlik doğrulaması (AuthN/RBAC) ve API hız sınırlaması henüz eklenmemiştir.
+- KONTRAT.md kural gereği bu fazda değiştirilmedi; kullanıcı onayıyla RG-RISK-1.1 ve V.1.0.3 güncellemeleri sözleşmeye işlenebilir.

@@ -1,0 +1,478 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  color-scheme: dark;
+
+  /* Kurumsal Koyu Lacivert Kontrol Merkezi Yüzey Katmanları */
+  --bg-canvas: #050b16;
+  --bg-surface-1: #0a1426;
+  --bg-surface-2: #101e36;
+  --bg-surface-3: #152643;
+  --bg-surface-hover: #192e52;
+
+  /* İnce Hairline Kenarlıklar */
+  --border-subtle: rgba(148, 163, 184, 0.13);
+  --border-default: rgba(148, 163, 184, 0.22);
+  --border-strong: rgba(56, 189, 248, 0.42);
+
+  /* Metin Hiyerarşisi (WCAG AA+) */
+  --text-primary: #f1f5f9;
+  --text-secondary: #a3b3c9;
+  --text-muted: #7084a1;
+
+  /* Marka ve Durum Renkleri */
+  --accent-cyan: #06b6d4;
+  --accent-cyan-bright: #22d3ee;
+  --accent-cyan-soft: rgba(6, 182, 212, 0.14);
+
+  --status-low: #10b981;
+  --status-low-soft: rgba(16, 185, 129, 0.14);
+  --status-medium: #f59e0b;
+  --status-medium-soft: rgba(245, 158, 11, 0.14);
+  --status-high: #ef4444;
+  --status-high-soft: rgba(239, 68, 68, 0.15);
+
+  /* Ölçüler ve Geçişler */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+/* Kurumsal Kontrol Merkezi Panelleri */
+.rg-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.022) 0%, rgba(255, 255, 255, 0) 36%),
+    var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+}
+
+.rg-panel-sub {
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+/* Form Kontrolleri ve Etkileşim Sonrası Doğrulama (:user-invalid) */
+.rg-input,
+.rg-select,
+.rg-textarea {
+  width: 100%;
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.rg-input:hover,
+.rg-select:hover,
+.rg-textarea:hover {
+  border-color: rgba(148, 163, 184, 0.38);
+}
+
+.rg-input:focus-visible,
+.rg-select:focus-visible,
+.rg-textarea:focus-visible,
+button:focus-visible,
+a:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--accent-cyan-bright);
+  outline-offset: 2px;
+}
+
+.rg-field-error {
+  display: none;
+  color: #fca5a5;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+:is(.rg-input, .rg-select, .rg-textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--status-high);
+  background-color: rgba(239, 68, 68, 0.08);
+}
+
+:is(.rg-input, .rg-select, .rg-textarea):is(:user-invalid, .user-invalid-fallback) + .rg-field-error {
+  display: block;
+}
+
+/* Butonlar */
+.rg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: var(--radius-sm);
+  padding: 0.48rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease, transform 100ms ease;
+  white-space: nowrap;
+}
+
+.rg-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.rg-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rg-btn-primary {
+  background-color: var(--accent-cyan);
+  color: #031522;
+  font-weight: 600;
+}
+
+.rg-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-cyan-bright);
+}
+
+.rg-btn-secondary {
+  background-color: var(--bg-surface-2);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+.rg-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-surface-hover);
+  border-color: rgba(148, 163, 184, 0.36);
+}
+
+.rg-btn-danger {
+  background-color: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.42);
+  color: #fecaca;
+}
+
+.rg-btn-danger:hover:not(:disabled) {
+  background-color: rgba(239, 68, 68, 0.28);
+}
+
+.rg-btn-ghost {
+  background-color: transparent;
+  color: var(--text-secondary);
+}
+
+.rg-btn-ghost:hover:not(:disabled) {
+  background-color: rgba(148, 163, 184, 0.1);
+  color: var(--text-primary);
+}
+}
+
+/* Native <dialog> Kuralları (modern-web-guidance: dialog) */
+dialog.rg-dialog {
+  padding: 0;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-1);
+  color: var(--text-primary);
+  box-shadow: 0 24px 64px rgba(2, 6, 23, 0.8);
+  max-width: min(94vw, 46rem);
+  width: 100%;
+  max-height: 90dvh;
+  margin: auto;
+  overflow: hidden;
+}
+
+dialog.rg-dialog.rg-dialog-sm {
+  max-width: min(92vw, 30rem);
+}
+
+dialog.rg-dialog.rg-dialog-lg {
+  max-width: min(95vw, 60rem);
+}
+
+dialog.rg-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.rg-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.rg-dialog::backdrop {
+  background: rgba(2, 6, 18, 0.74);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Duyarlı ve Erişilebilir Veri Tablosu (modern-web-guidance: responsive-table) */
+.rg-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(640px, 72dvh);
+  container-type: inline-size;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-1);
+}
+
+.rg-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.8125rem;
+}
+
+.rg-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.rg-table thead th {
+  background-color: var(--bg-surface-2);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--border-default);
+  white-space: nowrap;
+}
+
+.rg-table tbody th,
+.rg-table tbody td {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.rg-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: var(--bg-surface-1);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rg-table tbody tr:hover th,
+.rg-table tbody tr:hover td {
+  background-color: rgba(25, 46, 82, 0.55);
+}
+
+@container (width < 760px) {
+  .rg-table-responsive,
+  .rg-table-responsive thead,
+  .rg-table-responsive tbody,
+  .rg-table-responsive tr,
+  .rg-table-responsive th,
+  .rg-table-responsive td {
+    display: block;
+  }
+
+  .rg-table-responsive thead {
+    display: none;
+  }
+
+  .rg-table-responsive tbody tr {
+    margin: 0.75rem;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-surface-1);
+  }
+
+  .rg-table-responsive tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--bg-surface-2);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .rg-table-responsive tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.85rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .rg-table-responsive tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .rg-table-responsive tbody td::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+  }
+}
+
+/* Kalıcı / Erişilebilir Toast Bildirimleri (modern-web-guidance: persistent-toast-notifications) */
+.rg-toast-stack {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: min(calc(100vw - 2rem), 24rem);
+  z-index: 60;
+  pointer-events: none;
+}
+
+.rg-toast-item {
+  pointer-events: auto;
+  position: fixed;
+  inset: auto 1.25rem 1.25rem auto;
+  margin: 0;
+  width: min(calc(100vw - 2.5rem), 24rem);
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.9rem;
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.75);
+  transition: opacity 200ms ease, transform 200ms var(--ease-out-expo), display 200ms, overlay 200ms;
+  transition-behavior: allow-discrete;
+}
+
+.rg-toast-item[popover]:is(:popover-open, .\:popover-open) {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+@supports not selector(:popover-open) {
+  .rg-toast-item[popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Erişilebilirlik — Görsel olarak gizli ama ekran okuyucu tarafından okunabilir */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Leaflet Koyu Kontrol Merkezi Özelleştirmeleri */
+.leaflet-container {
+  background: #061020 !important;
+  font-family: var(--font-sans) !important;
+}
+
+.rg-map-dark .leaflet-tile-pane {
+  filter: invert(96%) hue-rotate(195deg) brightness(0.84) contrast(1.08) saturate(0.7);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0b162a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.8) !important;
+}
+
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(5, 11, 22, 0.82) !important;
+  color: #7084a1 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+/* Özel İnce Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060e1c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e3357;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2b4776;
+}
+
+/* Azaltılmış Hareket Tercihi */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

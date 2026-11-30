@@ -1,0 +1,183 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Vehicle {
+  id               String     @id @default(cuid())
+  plateNumber      String     @unique
+  model            String
+  vehicleType      String     @default("TIR")
+  capacityTons     Float      @default(24)
+  condition        String     @default("NORMAL")
+  hasBreakdown     Boolean    @default(false)
+  breakdownDetails String?
+  isSimulated      Boolean    @default(false)
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+  shipments        Shipment[]
+
+  @@index([hasBreakdown])
+  @@index([isSimulated])
+}
+
+model Driver {
+  id                          String     @id @default(cuid())
+  employeeCode                String     @unique
+  fullName                    String
+  phone                       String
+  licenseClass                String     @default("CE")
+  experienceYears             Int        @default(5)
+  currentContinuousDrivingMin Int?
+  isSimulated                 Boolean    @default(false)
+  createdAt                   DateTime   @default(now())
+  updatedAt                   DateTime   @updatedAt
+  shipments                   Shipment[]
+
+  @@index([isSimulated])
+}
+
+model Shipment {
+  id                         String             @id @default(cuid())
+  shipmentCode               String             @unique
+  originCity                 String
+  originLat                  Float
+  originLng                  Float
+  destinationCity            String
+  destinationLat             Float
+  destinationLng             Float
+  currentLocation            String
+  currentLat                 Float
+  currentLng                 Float
+  plannedDeparture           DateTime
+  plannedDelivery            DateTime
+  estimatedArrival           DateTime
+  remainingDistanceKm        Float
+  averageSpeedKmh            Float
+  trafficCondition           String             @default("LOW")
+  weatherCondition           String             @default("CLEAR")
+  historicalRouteDelayMin    Int                @default(0)
+  driverContinuousDrivingMin Int?
+  status                     String             @default("IN_TRANSIT")
+  expectedDelayMinutes       Int                @default(0)
+  riskScore                  Int                @default(0)
+  riskLevel                  String             @default("LOW")
+  primaryDelayFactor         String             @default("NONE")
+  cargoDescription           String?
+  customerName               String?
+  notes                      String?
+  isSimulated                Boolean            @default(false)
+  vehicleId                  String
+  driverId                   String
+  createdAt                  DateTime           @default(now())
+  updatedAt                  DateTime           @updatedAt
+
+  vehicle         Vehicle            @relation(fields: [vehicleId], references: [id])
+  driver          Driver             @relation(fields: [driverId], references: [id])
+  riskAnalyses    RiskAnalysis[]
+  alerts          OperationalAlert[]
+  recommendations AIRecommendation[]
+
+  @@index([status])
+  @@index([riskLevel])
+  @@index([plannedDelivery])
+  @@index([isSimulated])
+  @@index([vehicleId])
+  @@index([driverId])
+}
+
+model RiskAnalysis {
+  id                         String             @id @default(cuid())
+  shipmentId                 String
+  calculatedAt               DateTime           @default(now())
+  remainingDistanceKm        Float
+  averageSpeedKmh            Float
+  effectiveSpeedKmh          Float
+  trafficCondition           String
+  weatherCondition           String
+  vehicleHasBreakdown        Boolean
+  historicalRouteDelayMin    Int
+  driverContinuousDrivingMin Int?
+  mandatoryBreakMinutes      Int                @default(0)
+  requiredBreakCount         Int                @default(0)
+  estimatedTravelMinutes     Int
+  estimatedArrival           DateTime
+  expectedDelayMinutes       Int
+  riskScore                  Int
+  riskCategory               String
+  primaryDelayFactor         String
+  factorBreakdownJson        String
+  calculationMethod          String             @default("RG-RISK-1.1")
+  isSimulated                Boolean            @default(false)
+
+  shipment        Shipment           @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  recommendations AIRecommendation[]
+
+  @@index([shipmentId, calculatedAt])
+  @@index([riskCategory])
+}
+
+model OperationalAlert {
+  id          String    @id @default(cuid())
+  shipmentId  String
+  alertType   String
+  severity    String
+  title       String
+  message     String
+  isReviewed  Boolean   @default(false)
+  reviewedAt  DateTime?
+  reviewedBy  String?
+  reviewNote  String?
+  isSimulated Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+
+  shipment Shipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+
+  @@index([shipmentId, alertType, isReviewed])
+  @@index([isReviewed, createdAt])
+  @@index([severity])
+}
+
+model AIRecommendation {
+  id                    String        @id @default(cuid())
+  shipmentId            String
+  riskAnalysisId        String?
+  riskExplanation       String
+  recommendedAction     String
+  actionCategory        String        @default("OPERATIONS_REVIEW")
+  priority              String        @default("MEDIUM")
+  requiresHumanApproval Boolean       @default(true)
+  approvalStatus        String        @default("PENDING")
+  operatorNote          String?
+  reviewedAt            DateTime?
+  source                String        @default("N8N_GEMINI")
+  modelName             String?
+  workflowExecutionId   String?
+  rawSummaryJson        String?
+  isSimulated           Boolean       @default(false)
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  shipment     Shipment      @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  riskAnalysis RiskAnalysis? @relation(fields: [riskAnalysisId], references: [id], onDelete: SetNull)
+
+  @@index([shipmentId, createdAt])
+  @@index([approvalStatus])
+  @@index([source])
+}
+
+model RiskConfig {
+  id               String   @id @default("default")
+  lowRiskMax       Int      @default(29)
+  mediumRiskMax    Int      @default(59)
+  weightDelay      Float    @default(0.35)
+  weightTraffic    Float    @default(0.20)
+  weightWeather    Float    @default(0.18)
+  weightBreakdown  Float    @default(0.17)
+  weightHistorical Float    @default(0.10)
+  updatedAt        DateTime @updatedAt
+}

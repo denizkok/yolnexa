@@ -1,0 +1,73 @@
+name: ROTAGUARD AI CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Isolated Tests & Production Builds
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Pin Node.js 22.14.0 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Verify dev.db and .env are absent in CI
+        run: |
+          test ! -e backend/prisma/dev.db
+          test ! -e backend/.env
+
+      - name: Install root, backend, and frontend dependencies
+        run: |
+          npm ci
+          npm ci --prefix backend
+          npm ci --prefix frontend
+
+      - name: Generate Prisma client
+        run: npm run db:generate --prefix backend
+
+      - name: Backend TypeScript typecheck
+        run: npm run typecheck --prefix backend
+
+      - name: Frontend TypeScript typecheck
+        run: npm run typecheck --prefix frontend
+
+      - name: Backend tests on isolated test.db
+        env:
+          NODE_ENV: test
+          N8N_WEBHOOK_URL: ''
+          N8N_API_KEY: ''
+          N8N_HEALTH_URL: ''
+        run: |
+          npm run test --prefix backend
+          test ! -e backend/prisma/dev.db
+          test ! -e backend/prisma/test.db
+
+      - name: Backend production build
+        run: npm run build --prefix backend
+
+      - name: Frontend production build
+        run: npm run build --prefix frontend
