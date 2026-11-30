@@ -87,7 +87,7 @@ export function errorHandler(
     }
   }
 
-  console.error('[ROTAGUARD ERROR]', err);
+  console.error('[YOLNEXA ERROR]', err);
   res.status(500).json({
     success: false,
     error: {

@@ -1,8 +1,8 @@
 {
-  "name": "rotaguard-ai-backend",
+  "name": "yolnexa-intelligence-backend",
   "version": "1.0.3",
   "private": true,
-  "description": "ROTAGUARD AI Backend API & Deterministic Risk Engine",
+  "description": "YOLNEXA Intelligence Backend API & Deterministic Risk Engine (RG-RISK-1.1)",
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",

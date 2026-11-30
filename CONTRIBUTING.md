@@ -1,6 +1,6 @@
-# ROTAGUARD AI — Katkı Rehberi (`CONTRIBUTING.md`)
+# YOLNEXA Intelligence — Katkı Rehberi (`CONTRIBUTING.md`)
 
-ROTAGUARD AI açık kaynak projesine katkı sağlamak istediğiniz için teşekkür ederiz. Bu belge, projenin tek kaynaklı teknik sözleşmesi olan [`KONTRAT.md`](./KONTRAT.md) ilkeleriyle uyumlu biçimde güvenli, tutarlı ve doğrulanabilir katkılar sunmanız için hazırlanmıştır.
+**YOLNEXA Intelligence** (*Predict. Prevent. Perform.*) açık kaynak projesine katkı sağlamak istediğiniz için teşekkür ederiz. Bu belge, projenin tek kaynaklı teknik sözleşmesi olan [`KONTRAT.md`](./KONTRAT.md) ilkeleriyle uyumlu biçimde güvenli, tutarlı ve doğrulanabilir katkılar sunmanız için hazırlanmıştır.
 
 ---
 
@@ -32,8 +32,8 @@ Her katkı aşağıdaki temel kurallara uymalıdır:
 
 ```bash
 # 1. Depoyu fork edin ve yerel makinenize klonlayın
-git clone https://github.com/<kullanici-adiniz>/rotaguard-ai.git
-cd rotaguard-ai
+git clone https://github.com/<kullanici-adiniz>/yolnexa.git
+cd yolnexa
 
 # 2. Bağımlılıkları kurun (Windows PowerShell kısıtlıysa npm.cmd / npx.cmd kullanın)
 npm install

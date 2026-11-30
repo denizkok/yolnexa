@@ -4,27 +4,30 @@
 :root {
   color-scheme: dark;
 
-  /* Kurumsal Koyu Lacivert Kontrol Merkezi Yüzey Katmanları */
-  --bg-canvas: #050b16;
-  --bg-surface-1: #0a1426;
-  --bg-surface-2: #101e36;
-  --bg-surface-3: #152643;
-  --bg-surface-hover: #192e52;
+  /* YOLNEXA Intelligence — Kurumsal Koyu Lacivert & Antrasit Yüzey Katmanları */
+  --bg-canvas: #060d1c;
+  --bg-anthracite: #111827;
+  --bg-surface-1: #0b1426;
+  --bg-surface-2: #111d35;
+  --bg-surface-3: #162642;
+  --bg-surface-hover: #1b2f52;
 
   /* İnce Hairline Kenarlıklar */
-  --border-subtle: rgba(148, 163, 184, 0.13);
-  --border-default: rgba(148, 163, 184, 0.22);
-  --border-strong: rgba(56, 189, 248, 0.42);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-default: rgba(148, 163, 184, 0.23);
+  --border-strong: rgba(59, 130, 246, 0.45);
 
   /* Metin Hiyerarşisi (WCAG AA+) */
-  --text-primary: #f1f5f9;
-  --text-secondary: #a3b3c9;
-  --text-muted: #7084a1;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #7c90ad;
 
-  /* Marka ve Durum Renkleri */
+  /* YOLNEXA Marka (Turkuaz + Elektrik Mavisi) ve Durum Renkleri */
   --accent-cyan: #06b6d4;
   --accent-cyan-bright: #22d3ee;
   --accent-cyan-soft: rgba(6, 182, 212, 0.14);
+  --accent-electric: #3b82f6;
+  --accent-electric-soft: rgba(59, 130, 246, 0.16);
 
   --status-low: #10b981;
   --status-low-soft: rgba(16, 185, 129, 0.14);

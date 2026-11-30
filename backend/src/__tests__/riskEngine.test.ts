@@ -8,7 +8,7 @@ import {
   RISK_ENGINE_VERSION,
 } from '../services/riskEngine';
 
-describe('ROTAGUARD AI — RG-RISK-1.1 Deterministik Risk Motoru', () => {
+describe('YOLNEXA Intelligence — RG-RISK-1.1 Deterministik Risk Motoru', () => {
   const baseTime = new Date('2026-11-30T12:00:00.000Z');
 
   it('normal koşullardaki zamanında sevkiyat için Düşük Risk (0–29) hesaplar', () => {

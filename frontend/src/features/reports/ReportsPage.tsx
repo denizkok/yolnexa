@@ -93,7 +93,7 @@ export function ReportsPage({ refreshSignal, onOpenShipmentDetail }: ReportsPage
     });
     const link = document.createElement('a');
     link.href = url;
-    link.download = `rotaguard-rapor-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `yolnexa-rapor-${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(link);
     link.click();
     link.remove();

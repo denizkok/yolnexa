@@ -1,8 +1,8 @@
 {
-  "name": "rotaguard-ai",
+  "name": "yolnexa-intelligence",
   "version": "1.0.3",
   "private": true,
-  "description": "ROTAGUARD AI V.1.0.3 — Yapay Zekâ Destekli Lojistik Gecikme Tahmini ve Operasyon Yönetim Platformu",
+  "description": "YOLNEXA Intelligence (V.1.0.3) — Predict. Prevent. Perform. Yapay Zekâ Destekli Lojistik Risk ve Gecikme Tahmin Platformu",
   "scripts": {
     "install:all": "npm install --prefix backend && npm install --prefix frontend",
     "dev": "concurrently -k -n BACKEND,FRONTEND -c cyan,green \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",

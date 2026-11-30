@@ -6,7 +6,7 @@ import { seedDemoData } from '../services/demoService';
 
 const app = createApp();
 
-describe('ROTAGUARD AI — Backend REST API ve İzole SQLite Entegrasyon Testleri', () => {
+describe('YOLNEXA Intelligence — Backend REST API ve İzole SQLite Entegrasyon Testleri', () => {
   let createdShipmentId: string | null = null;
   let vehicleId = '';
   let driverId = '';
@@ -30,6 +30,7 @@ describe('ROTAGUARD AI — Backend REST API ve İzole SQLite Entegrasyon Testler
     const res = await request(app).get('/api/health');
     expect(res.status).toBe(200);
     expect(res.body.success).toBe(true);
+    expect(res.body.data.product).toBe('YOLNEXA Intelligence');
     expect(res.body.data.version).toBe('V.1.0.3');
     expect(res.body.data.database.connected).toBe(true);
     expect(res.body.data.counts.shipments).toBeGreaterThanOrEqual(15);

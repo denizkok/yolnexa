@@ -60,7 +60,7 @@ export function AppShell({
     ? PAGE_META[activePage]
     : {
         title: 'Sayfa Bulunamadı',
-        subtitle: 'İstenen modül adresi ROTAGUARD AI yönlendirme tablosunda yer almıyor',
+        subtitle: 'İstenen modül adresi YOLNEXA Intelligence yönlendirme tablosunda yer almıyor',
       };
 
   return (

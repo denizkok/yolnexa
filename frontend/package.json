@@ -1,9 +1,9 @@
 {
-  "name": "rotaguard-ai-frontend",
+  "name": "yolnexa-intelligence-frontend",
   "version": "1.0.3",
   "private": true,
   "type": "module",
-  "description": "ROTAGUARD AI Frontend Control Center",
+  "description": "YOLNEXA Intelligence — Predict. Prevent. Perform. Frontend Control Center",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

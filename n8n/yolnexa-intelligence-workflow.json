@@ -1,25 +1,25 @@
 {
-  "name": "ROTAGUARD AI V.1.0.1 — Lojistik Risk Yorumlama ve Gemini Otomasyonu",
+  "name": "YOLNEXA Intelligence V.1.0.3 — Lojistik Risk Yorumlama ve Gemini Otomasyonu",
   "nodes": [
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "rotaguard-analyze",
+        "path": "yolnexa-analyze",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "rg-webhook-node",
-      "name": "ROTAGUARD Webhook",
+      "id": "ynx-webhook-node",
+      "name": "YOLNEXA Intelligence Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [220, 300],
-      "webhookId": "rotaguard-analyze-v101"
+      "webhookId": "yolnexa-analyze-v103"
     },
     {
       "parameters": {
-        "jsCode": "const body = $input.first().json.body ?? $input.first().json;\n\nif (!body || !body.shipment || !body.deterministicAnalysis) {\n  return [\n    {\n      json: {\n        valid: false,\n        errorMessage: 'Geçersiz yük: shipment ve deterministicAnalysis nesneleri zorunludur.'\n      }\n    }\n  ];\n}\n\nconst s = body.shipment;\nconst d = body.deterministicAnalysis;\n\nif (typeof d.riskScore !== 'number' || typeof d.expectedDelayMinutes !== 'number') {\n  return [\n    {\n      json: {\n        valid: false,\n        errorMessage: 'Geçersiz yük: riskScore ve expectedDelayMinutes sayısal olmalıdır.'\n      }\n    }\n  ];\n}\n\nconst promptText = [\n  'Sen ROTAGUARD AI lojistik operasyon karar destek uzmanısın.',\n  'KESİN KURAL: Aşağıdaki deterministik motor sonuçlarını (riskScore, expectedDelayMinutes, estimatedArrival, riskCategory) ASLA değiştirme ve çelişen yeni sayısal tahmin uydurma.',\n  'Görevin yalnızca bu doğrulanmış verileri profesyonel Türkçe lojistik terminolojisi ile yorumlamak ve operasyon yöneticisinin onayına sunulacak somut aksiyon önerisi üretmektir.',\n  '',\n  `Sevkiyat Kodu: ${s.shipmentCode}`,\n  `Güzergâh: ${s.originCity} -> ${s.destinationCity}`,\n  `Güncel Konum (Simülasyon): ${s.currentLocation}`,\n  `Kalan Mesafe: ${s.remainingDistanceKm} km | Ortalama Hız: ${s.averageSpeedKmh} km/s | Etkin Hız: ${d.effectiveSpeedKmh} km/s`,\n  `Trafik: ${s.trafficCondition} | Hava Durumu: ${s.weatherCondition}`,\n  `Araç: ${s.vehicle?.plateNumber} (${s.vehicle?.model}) | Durum: ${s.vehicle?.condition} | Arıza: ${s.vehicle?.hasBreakdown ? 'EVET' : 'HAYIR'} ${s.vehicle?.breakdownDetails ? '(' + s.vehicle.breakdownDetails + ')' : ''}`,\n  `Tarihsel Rota Gecikmesi: ${s.historicalRouteDelayMin} dk`,\n  `Planlanan Teslimat: ${s.plannedDelivery}`,\n  `Deterministik Tahmini Varış: ${d.estimatedArrival}`,\n  `Deterministik Beklenen Gecikme: ${d.expectedDelayMinutes} dk`,\n  `Deterministik Risk Skoru: ${d.riskScore}/100 (${d.riskCategory})`,\n  `Birincil Gecikme Faktörü: ${d.primaryDelayFactor}`,\n  '',\n  'Yalnızca aşağıdaki JSON şemasında yanıt ver (Markdown kod bloğu kullanma):',\n  '{',\n  '  \"riskExplanation\": \"Gecikme nedenlerini ve deterministik verilerin yorumunu içeren 2-3 cümlelik Türkçe açıklama\",',\n  '  \"recommendedAction\": \"Operasyon ekibi tarafından onaylanıp uygulanabilecek somut Türkçe aksiyon önerisi\",',\n  '  \"actionCategory\": \"ALTERNATIVE_ROUTE | CUSTOMER_NOTIFICATION | TECHNICAL_INSPECTION | OPERATIONS_REVIEW | DISPATCH_SUPPORT\",',\n  '  \"priority\": \"LOW | MEDIUM | HIGH | CRITICAL\"',\n  '}'\n].join('\\n');\n\nreturn [\n  {\n    json: {\n      valid: true,\n      requestId: body.requestId ?? '',\n      shipmentCode: s.shipmentCode,\n      deterministicRiskScore: d.riskScore,\n      deterministicRiskCategory: d.riskCategory,\n      promptText\n    }\n  }\n];"
+        "jsCode": "const body = $input.first().json.body ?? $input.first().json;\n\nif (!body || !body.shipment || !body.deterministicAnalysis) {\n  return [\n    {\n      json: {\n        valid: false,\n        errorMessage: 'Geçersiz yük: shipment ve deterministicAnalysis nesneleri zorunludur.'\n      }\n    }\n  ];\n}\n\nconst s = body.shipment;\nconst d = body.deterministicAnalysis;\n\nif (typeof d.riskScore !== 'number' || typeof d.expectedDelayMinutes !== 'number') {\n  return [\n    {\n      json: {\n        valid: false,\n        errorMessage: 'Geçersiz yük: riskScore ve expectedDelayMinutes sayısal olmalıdır.'\n      }\n    }\n  ];\n}\n\nconst promptText = [\n  'Sen YOLNEXA Intelligence (Predict. Prevent. Perform.) lojistik operasyon karar destek uzmanısın.',\n  'KESİN KURAL: Aşağıdaki deterministik RG-RISK-1.1 motor sonuçlarını (riskScore, expectedDelayMinutes, mandatoryBreakMinutes, estimatedArrival, riskCategory) ASLA değiştirme ve çelişen yeni sayısal tahmin uydurma.',\n  'Görevin yalnızca bu doğrulanmış verileri profesyonel Türkçe lojistik terminolojisi ile yorumlamak ve operasyon yöneticisinin onayına sunulacak somut aksiyon önerisi üretmektir.',\n  '',\n  `Sevkiyat Kodu: ${s.shipmentCode}`,\n  `Güzergâh: ${s.originCity} -> ${s.destinationCity}`,\n  `Güncel Konum (Simülasyon): ${s.currentLocation}`,\n  `Kalan Mesafe: ${s.remainingDistanceKm} km | Ortalama Hız: ${s.averageSpeedKmh} km/s | Etkin Hız: ${d.effectiveSpeedKmh} km/s`,\n  `Trafik: ${s.trafficCondition} | Hava Durumu: ${s.weatherCondition}`,\n  `Araç: ${s.vehicle?.plateNumber} (${s.vehicle?.model}) | Durum: ${s.vehicle?.condition} | Arıza: ${s.vehicle?.hasBreakdown ? 'EVET' : 'HAYIR'} ${s.vehicle?.breakdownDetails ? '(' + s.vehicle.breakdownDetails + ')' : ''}`,\n  `Tarihsel Rota Gecikmesi: ${s.historicalRouteDelayMin} dk`,\n  `Sürücü Zorunlu Mola (RG-RISK-1.1): ${d.mandatoryBreakMinutes ?? 0} dk (${d.requiredBreakCount ?? 0} mola)`,\n  `Planlanan Teslimat: ${s.plannedDelivery}`,\n  `Deterministik Tahmini Varış: ${d.estimatedArrival}`,\n  `Deterministik Beklenen Gecikme: ${d.expectedDelayMinutes} dk`,\n  `Deterministik Risk Skoru: ${d.riskScore}/100 (${d.riskCategory})`,\n  `Birincil Gecikme Faktörü: ${d.primaryDelayFactor}`,\n  '',\n  'Yalnızca aşağıdaki JSON şemasında yanıt ver (Markdown kod bloğu kullanma):',\n  '{',\n  '  \"riskExplanation\": \"Gecikme nedenlerini ve deterministik verilerin yorumunu içeren 2-3 cümlelik Türkçe açıklama\",',\n  '  \"recommendedAction\": \"Operasyon ekibi tarafından onaylanıp uygulanabilecek somut Türkçe aksiyon önerisi\",',\n  '  \"actionCategory\": \"ALTERNATIVE_ROUTE | CUSTOMER_NOTIFICATION | TECHNICAL_INSPECTION | OPERATIONS_REVIEW | DISPATCH_SUPPORT\",',\n  '  \"priority\": \"LOW | MEDIUM | HIGH | CRITICAL\"',\n  '}'\n].join('\\n');\n\nreturn [\n  {\n    json: {\n      valid: true,\n      requestId: body.requestId ?? '',\n      shipmentCode: s.shipmentCode,\n      deterministicRiskScore: d.riskScore,\n      deterministicRiskCategory: d.riskCategory,\n      promptText\n    }\n  }\n];"
       },
-      "id": "rg-validate-input-node",
+      "id": "ynx-validate-input-node",
       "name": "Girdi Doğrulama ve Prompt Hazırlama",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -36,7 +36,7 @@
           ]
         }
       },
-      "id": "rg-if-valid-node",
+      "id": "ynx-if-valid-node",
       "name": "Girdi Geçerli mi?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
@@ -55,7 +55,7 @@
           "timeout": 20000
         }
       },
-      "id": "rg-gemini-http-node",
+      "id": "ynx-gemini-http-node",
       "name": "Google Gemini API Analizi",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -66,7 +66,7 @@
       "parameters": {
         "jsCode": "const response = $input.first().json;\nconst rawText = response?.candidates?.[0]?.content?.parts?.[0]?.text ?? '';\n\nconst cleaned = rawText.replace(/^```json\\s*/i, '').replace(/^```\\s*/i, '').replace(/```$/i, '').trim();\nlet parsed;\ntry {\n  parsed = JSON.parse(cleaned);\n} catch (err) {\n  throw new Error('Gemini yanıtı geçerli JSON olarak ayrıştırılamadı: ' + cleaned.slice(0, 200));\n}\n\nconst allowedCategories = ['ALTERNATIVE_ROUTE', 'CUSTOMER_NOTIFICATION', 'TECHNICAL_INSPECTION', 'OPERATIONS_REVIEW', 'DISPATCH_SUPPORT'];\nconst allowedPriorities = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];\n\nconst riskExplanation = typeof parsed.riskExplanation === 'string' && parsed.riskExplanation.trim().length >= 10\n  ? parsed.riskExplanation.trim()\n  : 'Deterministik analiz parametreleri doğrultusunda sevkiyatın yakından izlenmesi gerekmektedir.';\n\nconst recommendedAction = typeof parsed.recommendedAction === 'string' && parsed.recommendedAction.trim().length >= 10\n  ? parsed.recommendedAction.trim()\n  : 'Sevkiyatın operasyon ekibi tarafından incelenmesi ve gerekirse müşteriye bilgilendirme yapılması önerilir.';\n\nconst actionCategory = allowedCategories.includes(parsed.actionCategory)\n  ? parsed.actionCategory\n  : 'OPERATIONS_REVIEW';\n\nconst priority = allowedPriorities.includes(parsed.priority)\n  ? parsed.priority\n  : 'MEDIUM';\n\nreturn [\n  {\n    json: {\n      riskExplanation,\n      recommendedAction,\n      actionCategory,\n      priority,\n      modelName: 'gemini-2.0-flash',\n      workflowExecutionId: $execution.id\n    }\n  }\n];"
       },
-      "id": "rg-validate-output-node",
+      "id": "ynx-validate-output-node",
       "name": "Gemini Yanıtını Doğrula",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -80,7 +80,7 @@
           "responseCode": 200
         }
       },
-      "id": "rg-respond-ok-node",
+      "id": "ynx-respond-ok-node",
       "name": "Başarılı Yanıt Döndür",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -94,7 +94,7 @@
           "responseCode": 400
         }
       },
-      "id": "rg-respond-error-node",
+      "id": "ynx-respond-error-node",
       "name": "Hatalı Girdi Yanıtı (400)",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -102,7 +102,7 @@
     }
   ],
   "connections": {
-    "ROTAGUARD Webhook": {
+    "YOLNEXA Intelligence Webhook": {
       "main": [
         [
           {
@@ -169,5 +169,5 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "1.0.1"
+  "versionId": "1.0.3"
 }

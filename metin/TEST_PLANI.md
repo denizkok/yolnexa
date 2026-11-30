@@ -1,7 +1,7 @@
-# ROTAGUARD AI — Test Planı ve Doğrulama Matrisi (V.1.0.1)
+# YOLNEXA Intelligence — Test Planı ve Doğrulama Matrisi (V.1.0.3)
 
 ## 1. Test Kapsamı
-Bu test planı ROTAGUARD AI platformunun deterministik risk motorunu, SQLite veritabanı kalıcılığını, Express REST API uç noktalarını, n8n bağlantı dayanıklılığını ve React kullanıcı arayüzünü uçtan uca doğrulamak için hazırlanmıştır.
+Bu test planı YOLNEXA Intelligence platformunun deterministik risk motorunu (`RG-RISK-1.1`), SQLite veritabanı kalıcılığını, Express REST API uç noktalarını, n8n bağlantı dayanıklılığını ve React kullanıcı arayüzünü uçtan uca doğrulamak için hazırlanmıştır.
 
 ## 2. Otomatik Birim ve Entegrasyon Testleri (`backend/src/__tests__/`)
 Çalıştırma komutu (Windows PowerShell):

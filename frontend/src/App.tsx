@@ -39,7 +39,7 @@ const AlertsPage = lazy(() =>
   import('./features/alerts/AlertsPage').then((m) => ({ default: m.AlertsPage }))
 );
 
-function RotaguardWorkspace() {
+function YolnexaWorkspace() {
   const { notify } = useToast();
 
   const [currentPath, setCurrentPath] = useState<string>(() =>
@@ -199,7 +199,7 @@ function RotaguardWorkspace() {
           <EmptyState
             icon={<Compass className="h-5 w-5 text-amber-400" />}
             title={`Bilinmeyen Sayfa Adresi: ${currentPath}`}
-            description="Erişmeye çalıştığınız URL yolu ROTAGUARD AI modülleriyle eşleşmiyor. Soldaki menüden bir modül seçebilir veya Operasyon Merkezine dönebilirsiniz."
+            description="Erişmeye çalıştığınız URL yolu YOLNEXA Intelligence modülleriyle eşleşmiyor. Soldaki menüden bir modül seçebilir veya Operasyon Merkezine dönebilirsiniz."
             action={
               <button
                 type="button"
@@ -260,7 +260,7 @@ function RotaguardWorkspace() {
 export default function App() {
   return (
     <ToastProvider>
-      <RotaguardWorkspace />
+      <YolnexaWorkspace />
     </ToastProvider>
   );
 }

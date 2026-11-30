@@ -1,11 +1,14 @@
-# ROTAGUARD AI — TEKNİK SÖZLEŞME VE MİMARİ KONTRAT (`KONTRAT.md`)
+# YOLNEXA Intelligence — TEKNİK SÖZLEŞME VE MİMARİ KONTRAT (`KONTRAT.md`)
 
-- **Ürün Adı:** ROTAGUARD AI
-- **Kontrat Sürümü:** V.1.0.3 (V.1.0.3 Sözleşme Senkronizasyonu)
+- **Ana Marka / Ürün Adı:** YOLNEXA / **YOLNEXA Intelligence** *(eski proje adı: ROTAGUARD AI)*
+- **Slogan:** Predict. Prevent. Perform.
+- **Alan Adı Tercihi:** `yolnexa.ai`
+- **Hedef GitHub Deposu:** `denizkok/yolnexa` *(eski ad: `denizkok/rotaguard-ai`)*
+- **Kontrat Sürümü:** V.1.0.3 (Marka Yenileme Senkronizasyonu: YOLNEXA Intelligence)
 - **Senkronize Edilen Uygulama Kod Sürümü:** V.1.0.3 (`package.json` / `APP_VERSION`)
 - **Son Güncelleme Tarihi:** 2026-11-30
 - **Çalışma Dizini:** `<PROJECT_ROOT>`
-- **Belge Rolü:** ROTAGUARD AI için sonraki tüm geliştirme, test, otomasyon ve açık kaynak yayınlama aşamalarında referans alınacak **tek kaynaklı (single source of truth) teknik sözleşme**.
+- **Belge Rolü:** YOLNEXA Intelligence için sonraki tüm geliştirme, test, otomasyon ve açık kaynak yayınlama aşamalarında referans alınacak **tek kaynaklı (single source of truth) teknik sözleşme**.
 
 > **Doğruluk İlkesi:** Bu sözleşmede yalnızca kaynak kodda, veritabanında ve çalıştırılan doğrulamalarda fiilen gözlemlenen özellikler "mevcut" olarak beyan edilir. Kodda bulunmayan veya canlı ortamda sınanmayan noktalar açıkça `UYGULANMADI`, `DOĞRULANMADI` veya `GERÇEK ENTEGRASYON GEREKLİ` olarak işaretlenmiştir. Mock birim testleri hiçbir yerde canlı Gemini doğrulaması olarak sunulmaz.
 
@@ -13,7 +16,7 @@
 
 ## 1. Projenin Amacı
 
-ROTAGUARD AI, Operasyonel Yapay Zekâ dersi kapsamında ticari SaaS kalitesinde tasarlanmış; karayolu sevkiyatlarında gecikme riskini önceden hesaplayan, deterministik risk analizi (`RG-RISK-1.1`) ile yapay zekâ tabanlı operasyonel karar desteğini birbirinden ayrıştıran Türkçe lojistik yönetim platformudur.
+YOLNEXA Intelligence (*Predict. Prevent. Perform.*), kurumsal SaaS kalitesinde tasarlanmış; karayolu sevkiyatlarında gecikme riskini önceden hesaplayan, deterministik risk analizi (`RG-RISK-1.1`) ile yapay zekâ tabanlı operasyonel karar desteğini birbirinden ayrıştıran Türkçe lojistik yönetim platformudur.
 
 Temel hedefi, lojistik operasyon yöneticilerine, sevkiyat koordinatörlerine ve filo yöneticilerine:
 1. Şeffaf, denetlenebilir, sürücü yasal sürüş/mola kuralını da içeren ve Gemini’den tamamen bağımsız sayısal gecikme/risk hesaplaması sunmak,
@@ -74,14 +77,14 @@ Aşağıdaki sürümler `node -v` ve `node_modules/*/package.json` üzerinden do
 ## 4. Klasör Mimarisi
 
 ```text
-rotaguard-ai/
+yolnexa/
 ├── KONTRAT.md                    # Tek kaynaklı teknik sözleşme (bu belge — V.1.0.3)
-├── README.md                     # Windows kurulum ve kullanım kılavuzu
+├── README.md                     # Kurulum ve kullanım kılavuzu
 ├── package.json                  # Kök monorepo betikleri (v1.0.3, concurrently)
 ├── .env.example                  # Ortam değişkeni şablonu
 ├── .gitignore                    # .env, node_modules, dist, *.db hariç
 ├── n8n/
-│   ├── rotaguard-ai-workflow.json # 7 düğümlü içe aktarılabilir n8n iş akışı
+│   ├── yolnexa-intelligence-workflow.json # 7 düğümlü içe aktarılabilir n8n iş akışı
 │   └── WORKFLOW_SPEC.md          # Webhook ve Gemini sözleşmesi
 ├── metin/
 │   ├── PROJE_VIZYONU.md
@@ -287,7 +290,7 @@ V.1.0.3 itibarıyla `backend/src/services/riskEngine.ts` içinde çalışan dete
 
 ## 10. Risk Parametreleri ve Eşikleri
 
-> **Akademik Şeffaflık Beyanı:** Varsayılan eşikler ve faktör ağırlıkları bilimsel olarak doğrulanmış sabitler değildir; akademik prototip ve kurumsal kalibrasyon için yapılandırılabilir başlangıç proje parametreleridir.
+> **Metodoloji Şeffaflık Beyanı:** Varsayılan eşikler ve faktör ağırlıkları bilimsel olarak doğrulanmış sabitler değildir; operasyonel prototip ve kurumsal kalibrasyon için yapılandırılabilir başlangıç proje parametreleridir.
 
 | Parametre | Varsayılan Değer | Açıklama |
 | :--- | :--- | :--- |
@@ -307,8 +310,8 @@ Ağırlıkların toplamı `1.00`’den farklı girilirse motor çalışma anınd
 
 ## 11. n8n Mimarisi
 
-- **İş Akışı Dosyası:** `n8n/rotaguard-ai-workflow.json` (`active: false`, 7 düğüm, 5 bağlantı).
-- **Düğüm Akışı:** `ROTAGUARD Webhook (POST /webhook/rotaguard-analyze)` → `Girdi Doğrulama ve Prompt Hazırlama (Code)` → `Girdi Geçerli mi? (IF)` → [Geçerliyse] `Google Gemini API Analizi (HTTP Request)` → `Gemini Yanıtını Doğrula (Code)` → `Başarılı Yanıt Döndür (200)` / [Geçersizse] `Hatalı Girdi Yanıtı (400)`.
+- **İş Akışı Dosyası:** `n8n/yolnexa-intelligence-workflow.json` (`active: false`, 7 düğüm, 5 bağlantı).
+- **Düğüm Akışı:** `YOLNEXA Intelligence Webhook (POST /webhook/yolnexa-analyze)` → `Girdi Doğrulama ve Prompt Hazırlama (Code)` → `Girdi Geçerli mi? (IF)` → [Geçerliyse] `Google Gemini API Analizi (HTTP Request)` → `Gemini Yanıtını Doğrula (Code)` → `Başarılı Yanıt Döndür (200)` / [Geçersizse] `Hatalı Girdi Yanıtı (400)`.
 - **Backend İstemcisi (`backend/src/services/n8nService.ts`):**
   - `checkN8nHealth()` ve `requestGeminiAnalysisViaN8n()` V.1.0.3’te `driverContinuousDrivingMin`, `mandatoryBreakMinutes`, `requiredBreakCount`, `deliveryDelayStatus` ve `calculationMethod: 'RG-RISK-1.1'` alanlarını payload’a dahil eder.
   - Bağlantı hatası, zaman aşımı, HTTP 5xx, geçersiz JSON ve şema uyuşmazlığı durumları `n8nService.test.ts` içindeki **8 mock birim testi** ile doğrulanmıştır.
@@ -338,7 +341,7 @@ Ağırlıkların toplamı `1.00`’den farklı girilirse motor çalışma anınd
 ### Mevcut Güvenlik Eksiklikleri (Henüz Uygulanmadı)
 - Kullanıcı kimlik doğrulaması (`AuthN`) ve rol tabanlı yetkilendirme (`RBAC`) henüz yoktur (`UYGULANMADI`).
 - API hız sınırlama (`express-rate-limit`) henüz uygulanmamıştır (`UYGULANMADI`).
-- `n8n/rotaguard-ai-workflow.json` içindeki Webhook düğümünde `X-Rotaguard-Api-Key` başlık doğrulaması canlı kurulumda n8n arayüzünden Header Auth olarak etkinleştirilmelidir.
+- `n8n/yolnexa-intelligence-workflow.json` içindeki Webhook düğümünde `X-Yolnexa-Api-Key` (veya geriye uyumlu `X-Rotaguard-Api-Key`) başlık doğrulaması canlı kurulumda n8n arayüzünden Header Auth olarak etkinleştirilmelidir.
 
 ---
 
@@ -352,7 +355,7 @@ Ağırlıkların toplamı `1.00`’den farklı girilirse motor çalışma anınd
 
 ### Otomatik Test Dosyaları (`backend/src/__tests__/`, Toplam 6 Dosya — 38 Test)
 1. `riskEngine.test.ts` (**13 test**): Normal/arıza/çoklu risk, yapılandırılabilir eşikler, determinizm, `LOW`/`AT_RISK` tutarlılığı (`RG-2026-1010`), 6 zorunlu sürücü mola senaryosu, `269/270 dk` sınır değerleri, eksik sürüş süresi davranışı.
-2. `n8nService.test.ts` (**8 mock birim testi**): Yapılandırılmamış (`503`), geçersiz URL, `200` sağlık, geçerli JSON + `X-Rotaguard-Api-Key` + `riskScore` sızmama, HTTP `500` (`502`), geçersiz JSON (`502`), şema hatası (`502`), erişilememe/zaman aşımı (`503`). *(Mock testlerdir; canlı Gemini yerine geçmez.)*
+2. `n8nService.test.ts` (**8 mock birim testi**): Yapılandırılmamış (`503`), geçersiz URL, `200` sağlık, geçerli JSON + `X-Yolnexa-Api-Key` / `X-Rotaguard-Api-Key` + `riskScore` sızmama, HTTP `500` (`502`), geçersiz JSON (`502`), şema hatası (`502`), erişilememe/zaman aşımı (`503`). *(Mock testlerdir; canlı Gemini yerine geçmez.)*
 3. `routes.extended.test.ts` (**7 test**): `risk.routes.ts`, `alerts.routes.ts`, `recommendations.routes.ts`, `shipments.routes.ts` 400/404 hata senaryoları ve `errorHandler` Prisma hata eşleme.
 4. `api.integration.test.ts` (**5 test**): `V.1.0.3` `/api/health`, `/api/dashboard/overview`, `LOW`/`AT_RISK` çakışma sıfır kontrolü, tam CRUD + `RG-RISK-1.1` mola kalıcılığı + n8n `503` dayanıklılığı + izole `test.db` üzerinde `/api/demo/reset` kullanıcı kaydı koruması, UTF-8 BOM CSV dışa aktarım.
 5. `testDbIsolation.test.ts` (**3 test**): `PRAGMA database_list` doğrulaması, `dev.db` güvenlik engeli, `dev.db` dosya zaman damgası değişmezliği.
@@ -436,7 +439,7 @@ Referans şablon: `.env.example` | Aktif yerel dosya: `backend/.env` (V.1.0.3 fa
 | `FRONTEND_ORIGIN` | `backend/.env` | `http://localhost:5173` | Üretim ortamı CORS izni |
 | `DATABASE_URL` | `backend/.env` | `file:./dev.db` | Geliştirme SQLite yolu (testlerde `test.db` zorunludur) |
 | `N8N_WEBHOOK_URL` | `backend/.env` | Boş (`""`) | Canlı n8n Webhook URL’si |
-| `N8N_API_KEY` | `backend/.env` | Boş (`""`) | Opsiyonel `X-Rotaguard-Api-Key` başlığı |
+| `N8N_API_KEY` | `backend/.env` | Boş (`""`) | Opsiyonel `X-Yolnexa-Api-Key` (geriye uyumlu `X-Rotaguard-Api-Key`) başlığı |
 | `N8N_HEALTH_URL` | `backend/.env` | Boş (`""`) | Opsiyonel özel n8n sağlık uç noktası |
 | `N8N_TIMEOUT_MS` | `backend/.env` | `25000` | n8n HTTP zaman aşımı (ms) |
 | `RISK_LOW_MAX` | `backend/.env` | `29` | Başlangıç düşük risk üst sınırı |
@@ -467,12 +470,11 @@ Referans şablon: `.env.example` | Aktif yerel dosya: `backend/.env` (V.1.0.3 fa
 
 ## 21. Gelecek Geliştirme Aşamaları
 
-### Faz V.1.0.4 — GitHub Open Source Integration (Planlandı — Henüz Başlatılmadı)
-- **Repository Adı:** `rotaguard-ai`
+### Faz V.1.0.4 — GitHub Open Source Integration & YOLNEXA Intelligence Marka Yenilemesi
+- **Repository Adı:** `denizkok/yolnexa` *(eski ad: `denizkok/rotaguard-ai`)*
 - **Görünürlük:** `Public`
-- **Lisans:** `MIT` (`LICENSE` dosyası bu fazda eklenecek)
-- **Kapsam:** `LICENSE` (MIT), `CONTRIBUTING.md`, `SECURITY.md`, `.github/workflows/ci.yml` (`typecheck` + izole `test.db` 38 test + `build`), `.gitignore` ve gizli veri taraması (`.env`, `backend/.env` ve `*.db` kesinlikle dışarıda), temiz başlangıç commit’i ve GitHub (`rotaguard-ai`) yayınlama.
-- **Not:** Bu faz henüz başlatılmamıştır; `.git`, `LICENSE` veya GitHub deposu oluşturulmamıştır.
+- **Lisans:** `MIT` ([`LICENSE`](./LICENSE))
+- **Kapsam:** `LICENSE` (MIT), `CONTRIBUTING.md`, `SECURITY.md`, `.github/workflows/ci.yml` (`typecheck` + izole `test.db` 38 test + `build`), `.gitignore` ve gizli veri taraması, **YOLNEXA Intelligence** (*Predict. Prevent. Perform.*) marka/logo/favicon yenilemesi ve mevcut Git geçmişi korunarak GitHub (`denizkok/yolnexa`) üzerinde yayımlama.
 
 ### Sonraki İsteğe Bağlı Sürümler (V.1.1.0+)
 - Gerçek n8n + Google Gemini canlı uçtan uca doğrulaması (kullanıcının kendi `GEMINI_API_KEY` ve n8n kurulumuyla).

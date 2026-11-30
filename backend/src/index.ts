@@ -6,15 +6,15 @@ const app = createApp();
 
 const server = app.listen(env.PORT, () => {
   console.log(
-    `[ROTAGUARD AI ${APP_VERSION}] Backend API http://localhost:${env.PORT} adresinde çalışıyor.`
+    `[YOLNEXA Intelligence ${APP_VERSION}] Backend API http://localhost:${env.PORT} adresinde çalışıyor.`
   );
   console.log(
-    `[ROTAGUARD AI] n8n Webhook: ${env.N8N_WEBHOOK_URL ? 'Yapılandırıldı' : 'Yapılandırılmadı (Deterministik motor aktif)'}`
+    `[YOLNEXA Intelligence] n8n Webhook: ${env.N8N_WEBHOOK_URL ? 'Yapılandırıldı' : 'Yapılandırılmadı (Deterministik motor aktif)'}`
   );
 });
 
 async function shutdown(signal: string) {
-  console.log(`\n[ROTAGUARD AI] ${signal} alındı, sunucu güvenli şekilde kapatılıyor...`);
+  console.log(`\n[YOLNEXA Intelligence] ${signal} alındı, sunucu güvenli şekilde kapatılıyor...`);
   server.close(async () => {
     await prisma.$disconnect();
     process.exit(0);

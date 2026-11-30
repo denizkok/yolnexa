@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { PageKey, SystemHealth } from '../../types';
 import { getPagePath } from '../../lib/router';
+import { YolnexaLogo } from '../ui/YolnexaLogo';
 
 interface SidebarProps {
   activePage: PageKey | null;
@@ -87,42 +88,7 @@ export function Sidebar({
     <div className="flex h-full flex-col border-r border-[var(--border-subtle)] bg-[#071020]">
       {/* Marka Başlığı */}
       <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-4">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-cyan-400/35 bg-cyan-500/12">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="h-5 w-5 text-cyan-300"
-              aria-hidden="true"
-            >
-              <path
-                d="M12 2L4 5.5V11.8C4 16.9 7.4 21.4 12 22.8C16.6 21.4 20 16.9 20 11.8V5.5L12 2Z"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M8.5 13.5L11 11L13 13L16 9.5"
-                stroke="#22d3ee"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="16" cy="9.5" r="1.4" fill="#22d3ee" />
-            </svg>
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <span className="font-bold tracking-tight text-slate-100">ROTAGUARD AI</span>
-              <span className="font-mono-num rounded border border-cyan-500/30 bg-cyan-500/10 px-1.5 py-0.2 text-[10px] font-semibold text-cyan-300">
-                V.1.0.3
-              </span>
-            </div>
-            <p className="truncate text-[11px] text-[var(--text-muted)]">
-              Lojistik Risk Kontrol Merkezi
-            </p>
-          </div>
-        </div>
+        <YolnexaLogo version="V.1.0.3" showSlogan />
 
         <button
           type="button"

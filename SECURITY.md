@@ -1,6 +1,6 @@
-# ROTAGUARD AI — Güvenlik Politikası (`SECURITY.md`)
+# YOLNEXA Intelligence — Güvenlik Politikası (`SECURITY.md`)
 
-Bu belge, ROTAGUARD AI deposu için güvenlik açığı bildirim sürecini, mevcut mimari güvenlik sınırlarını ve güvenli dağıtım ilkelerini açıklar.
+Bu belge, **YOLNEXA Intelligence** (`denizkok/yolnexa` — *Predict. Prevent. Perform.*) deposu için güvenlik açığı bildirim sürecini, mevcut mimari güvenlik sınırlarını ve güvenli dağıtım ilkelerini açıklar.
 
 ---
 
@@ -8,7 +8,7 @@ Bu belge, ROTAGUARD AI deposu için güvenlik açığı bildirim sürecini, mevc
 
 | Sürüm | Güvenlik Desteği | Durum |
 | :--- | :--- | :--- |
-| `V.1.0.3` (`1.0.x`) | Destekleniyor | Aktif akademik ve açık kaynak sürümü |
+| `V.1.0.3` (`1.0.x`) | Destekleniyor | Aktif açık kaynak sürümü |
 | `< 1.0.3` | Desteklenmiyor | En güncel `1.0.x` sürümüne yükseltin |
 
 ---
@@ -46,11 +46,11 @@ Bir güvenlik açığı, gizli bilgi sızıntısı veya yetkilendirme/doğrulama
 
 ## 4. Bilinen Güvenlik Sınırları ve Üretim Uyarıları
 
-ROTAGUARD AI V.1.0.3, akademik Operasyonel Yapay Zekâ projesi ve açık kaynak kontrol merkezi prototipi olarak geliştirilmiştir. Aşağıdaki güvenlik katmanları **henüz uygulanmamıştır** (bkz. [`KONTRAT.md`](./KONTRAT.md) Bölüm 13 ve 20):
+YOLNEXA Intelligence V.1.0.3, açık kaynaklı lojistik risk ve operasyon kontrol merkezi prototipi olarak geliştirilmiştir. Aşağıdaki güvenlik katmanları **henüz uygulanmamıştır** (bkz. [`KONTRAT.md`](./KONTRAT.md) Bölüm 13 ve 20):
 
 1. **Kimlik Doğrulama (`AuthN`) ve Rol Tabanlı Yetkilendirme (`RBAC`) yok:** Mevcut API uç noktaları herkese açıktır; bu sürüm kimlik doğrulaması eklenmeden doğrudan genel internete açılmamalıdır.
 2. **API Hız Sınırlaması (`Rate Limiting`) yok:** Üretim veya kamuya açık ortamlarda ters vekil (Nginx/Cloudflare vb.) ve/veya `express-rate-limit` katmanı eklenmelidir.
-3. **n8n Webhook Kimlik Doğrulaması:** `n8n/rotaguard-ai-workflow.json` şablonu içe aktarıldığında Webhook düğümünde **Header Auth** (`X-Rotaguard-Api-Key`) özelliğinin n8n arayüzünden etkinleştirilmesi ve aynı anahtarın yalnızca yerel `backend/.env` içindeki `N8N_API_KEY` alanına tanımlanması önerilir.
+3. **n8n Webhook Kimlik Doğrulaması:** `n8n/yolnexa-intelligence-workflow.json` şablonu içe aktarıldığında Webhook düğümünde **Header Auth** (`X-Yolnexa-Api-Key` veya geriye uyumlu `X-Rotaguard-Api-Key`) özelliğinin n8n arayüzünden etkinleştirilmesi ve aynı anahtarın yalnızca yerel `backend/.env` içindeki `N8N_API_KEY` alanına tanımlanması önerilir.
 4. **SQLite ve Dağıtım Sınırı:** Yerel dosya tabanlı SQLite geliştirme ve tek düğümlü prototip kullanımı için uygundur; yüksek eşzamanlı kurumsal üretim kurulumlarında yönetilen ilişkisel veritabanı ve TLS sonlandırma önerilir.
 
 ---

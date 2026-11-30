@@ -1,4 +1,4 @@
-# ROTAGUARD AI — Veritabanı Tasarımı (V.1.0.1)
+# YOLNEXA Intelligence — Veritabanı Tasarımı (V.1.0.3)
 
 Veritabanı motoru **SQLite**, veri erişim ve migrasyon katmanı **Prisma ORM** (`backend/prisma/schema.prisma`) kullanılarak normalleştirilmiş ilişkisel şema ile tasarlanmıştır.
 

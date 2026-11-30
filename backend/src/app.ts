@@ -32,7 +32,8 @@ export function createApp() {
 
   app.get('/', (_req, res) => {
     res.json({
-      product: 'ROTAGUARD AI',
+      product: 'YOLNEXA Intelligence',
+      tagline: 'Predict. Prevent. Perform.',
       version: APP_VERSION,
       status: 'running',
       apiBase: '/api',

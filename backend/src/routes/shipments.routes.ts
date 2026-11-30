@@ -752,7 +752,7 @@ shipmentsRouter.post(
 
     const n8nResult = await requestGeminiAnalysisViaN8n({
       requestId: crypto.randomUUID(),
-      product: 'ROTAGUARD AI',
+      product: 'YOLNEXA Intelligence',
       version: APP_VERSION,
       requestedAt: new Date().toISOString(),
       shipment: {

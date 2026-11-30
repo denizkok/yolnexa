@@ -11,7 +11,7 @@ import {
  */
 const samplePayload: N8nAnalysisPayload = {
   requestId: 'test-req-001',
-  product: 'ROTAGUARD AI',
+  product: 'YOLNEXA Intelligence',
   version: 'V.1.0.3',
   requestedAt: '2026-11-30T14:00:00.000Z',
   shipment: {
@@ -96,13 +96,13 @@ describe('n8nService.ts — Mock Birim Testleri (Canlı Gemini Değildir)', () =
       vi.fn().mockResolvedValue(new Response('ok', { status: 200 }))
     );
     const health = await checkN8nHealth({
-      webhookUrl: 'http://localhost:5678/webhook/rotaguard-analyze',
+      webhookUrl: 'http://localhost:5678/webhook/yolnexa-analyze',
     });
     expect(health.configured).toBe(true);
     expect(health.reachable).toBe(true);
   });
 
-  it('geçerli mock n8n JSON yanıtını doğrular ve X-Rotaguard-Api-Key başlığını iletir', async () => {
+  it('geçerli mock n8n JSON yanıtını doğrular ve X-Yolnexa-Api-Key ile geriye uyumlu başlıkları iletir', async () => {
     const mockFetch = vi.fn().mockResolvedValue(
       new Response(
         JSON.stringify([
@@ -121,7 +121,7 @@ describe('n8nService.ts — Mock Birim Testleri (Canlı Gemini Değildir)', () =
     vi.stubGlobal('fetch', mockFetch);
 
     const res = await requestGeminiAnalysisViaN8n(samplePayload, {
-      webhookUrl: 'http://localhost:5678/webhook/rotaguard-analyze',
+      webhookUrl: 'http://localhost:5678/webhook/yolnexa-analyze',
       apiKey: 'mock-header-token',
     });
 
@@ -136,6 +136,7 @@ describe('n8nService.ts — Mock Birim Testleri (Canlı Gemini Değildir)', () =
 
     const [, fetchInit] = mockFetch.mock.calls[0] as [string, RequestInit];
     const headers = fetchInit.headers as Record<string, string>;
+    expect(headers['X-Yolnexa-Api-Key']).toBe('mock-header-token');
     expect(headers['X-Rotaguard-Api-Key']).toBe('mock-header-token');
   });
 
@@ -146,7 +147,7 @@ describe('n8nService.ts — Mock Birim Testleri (Canlı Gemini Değildir)', () =
     );
 
     const res = await requestGeminiAnalysisViaN8n(samplePayload, {
-      webhookUrl: 'http://localhost:5678/webhook/rotaguard-analyze',
+      webhookUrl: 'http://localhost:5678/webhook/yolnexa-analyze',
     });
     expect(res.ok).toBe(false);
     if (!res.ok) {
@@ -162,7 +163,7 @@ describe('n8nService.ts — Mock Birim Testleri (Canlı Gemini Değildir)', () =
     );
 
     const res = await requestGeminiAnalysisViaN8n(samplePayload, {
-      webhookUrl: 'http://localhost:5678/webhook/rotaguard-analyze',
+      webhookUrl: 'http://localhost:5678/webhook/yolnexa-analyze',
     });
     expect(res.ok).toBe(false);
     if (!res.ok) {
@@ -183,7 +184,7 @@ describe('n8nService.ts — Mock Birim Testleri (Canlı Gemini Değildir)', () =
     );
 
     const res = await requestGeminiAnalysisViaN8n(samplePayload, {
-      webhookUrl: 'http://localhost:5678/webhook/rotaguard-analyze',
+      webhookUrl: 'http://localhost:5678/webhook/yolnexa-analyze',
     });
     expect(res.ok).toBe(false);
     if (!res.ok) {
@@ -195,7 +196,7 @@ describe('n8nService.ts — Mock Birim Testleri (Canlı Gemini Değildir)', () =
   it('n8n sunucusu erişilemezse N8N_UNREACHABLE (503) ve zaman aşımında N8N_TIMEOUT (503) üretir', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('ECONNREFUSED')));
     const unreachable = await requestGeminiAnalysisViaN8n(samplePayload, {
-      webhookUrl: 'http://localhost:5678/webhook/rotaguard-analyze',
+      webhookUrl: 'http://localhost:5678/webhook/yolnexa-analyze',
     });
     expect(unreachable.ok).toBe(false);
     if (!unreachable.ok) {
@@ -207,7 +208,7 @@ describe('n8nService.ts — Mock Birim Testleri (Canlı Gemini Değildir)', () =
     abortErr.name = 'AbortError';
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(abortErr));
     const timeoutRes = await requestGeminiAnalysisViaN8n(samplePayload, {
-      webhookUrl: 'http://localhost:5678/webhook/rotaguard-analyze',
+      webhookUrl: 'http://localhost:5678/webhook/yolnexa-analyze',
       timeoutMs: 2500,
     });
     expect(timeoutRes.ok).toBe(false);

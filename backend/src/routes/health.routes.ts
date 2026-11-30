@@ -26,7 +26,7 @@ healthRouter.get(
       success: true,
       data: {
         status: 'ok',
-        product: 'ROTAGUARD AI',
+        product: 'YOLNEXA Intelligence',
         version: APP_VERSION,
         timestamp: new Date().toISOString(),
         database: {

@@ -205,7 +205,7 @@ export function RecommendationsPage({
                   Doğruluk kuralı gereği sahte Gemini yanıtı oluşturulmadı.{' '}
                   <code className="font-mono-num">backend/.env</code> içindeki{' '}
                   <code className="font-mono-num">N8N_WEBHOOK_URL</code> değerini tanımlayıp{' '}
-                  <code className="font-mono-num">n8n/rotaguard-ai-workflow.json</code> akışını
+                  <code className="font-mono-num">n8n/yolnexa-intelligence-workflow.json</code> akışını
                   etkinleştirin.
                 </p>
               </div>

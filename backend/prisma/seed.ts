@@ -3,7 +3,7 @@ import { prisma } from '../src/lib/prisma';
 import { seedDemoData } from '../src/services/demoService';
 
 async function main() {
-  console.log('ROTAGUARD AI V.1.0.1 — Simülasyon demo verileri yükleniyor...');
+  console.log('YOLNEXA Intelligence V.1.0.3 — Simülasyon demo verileri yükleniyor...');
   const result = await seedDemoData();
   console.log('Demo verileri hazır:', result);
 }

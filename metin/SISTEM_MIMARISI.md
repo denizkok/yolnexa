@@ -1,4 +1,4 @@
-# ROTAGUARD AI — Sistem Mimarisi (V.1.0.1)
+# YOLNEXA Intelligence — Sistem Mimarisi (V.1.0.3)
 
 ## 1. Katmanlı Mimari Özeti
 

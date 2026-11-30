@@ -236,7 +236,7 @@ reportsRouter.get(
     ];
     const csvContent = `\uFEFF${csvLines.join('\r\n')}`;
 
-    const filename = `rotaguard-rapor-${new Date().toISOString().slice(0, 10)}.csv`;
+    const filename = `yolnexa-rapor-${new Date().toISOString().slice(0, 10)}.csv`;
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
     res.send(csvContent);

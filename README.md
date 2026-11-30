@@ -1,24 +1,29 @@
-# ROTAGUARD AI — V.1.0.3
+<p align="left">
+  <img src="./frontend/public/logo-yolnexa.svg" alt="YOLNEXA Intelligence — Predict. Prevent. Perform." height="64" />
+</p>
 
-**Yapay Zekâ Destekli Lojistik Gecikme Tahmini, Risk Değerlendirmesi ve Operasyon Yönetim Platformu**
+# YOLNEXA Intelligence — V.1.0.3
+
+**Predict. Prevent. Perform.**  
+*Yapay Zekâ Destekli Lojistik Risk, Gecikme Tahmini ve Operasyon Kontrol Merkezi*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-cyan.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/Version-V.1.0.3-blue.svg)](./KONTRAT.md)
+[![Version](https://img.shields.io/badge/Version-V.1.0.3-2563EB.svg)](./KONTRAT.md)
 [![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF.svg)](./.github/workflows/ci.yml)
 
-ROTAGUARD AI; lojistik operasyon yöneticileri, sevkiyat koordinatörleri ve filo yöneticileri için geliştirilmiş, **şeffaf deterministik risk hesaplama motorunu (`RG-RISK-1.1`)** **n8n + Google Gemini** tabanlı ve **insan onayı gerektiren** operasyonel karar desteğiyle ayrıştırarak birleştiren tam yığın (full-stack) Türkçe lojistik kontrol merkezidir.
+**YOLNEXA Intelligence** *(eski proje adı: ROTAGUARD AI | alan adı tercihi: `yolnexa.ai`)*; lojistik operasyon yöneticileri, sevkiyat koordinatörleri ve filo yöneticileri için geliştirilmiş, **şeffaf deterministik risk hesaplama motorunu (`RG-RISK-1.1`)** **n8n + Google Gemini** tabanlı ve **insan onayı gerektiren** operasyonel karar desteğiyle ayrıştırarak birleştiren tam yığın (full-stack) Türkçe lojistik kontrol merkezidir.
 
-> **Tek Kaynaklı Teknik Sözleşme:** Mimari kurallar, risk formülleri, veri modeli, test sonuçları ve açık eksiklikler için [`KONTRAT.md`](./KONTRAT.md) dosyasına bakın.
+> **Tek Kaynaklı Teknik Sözleşme:** Mimari kurallar, `RG-RISK-1.1` risk formülleri, veri modeli, test sonuçları ve açık eksiklikler için [`KONTRAT.md`](./KONTRAT.md) dosyasına bakın.
 
 ---
 
 ## 1. Projenin Amacı
 
-Karayolu taşımacılığında sevkiyat gecikmeleri çoğu zaman geç fark edilir ve operasyon ekipleri şeffaf olmayan tahminlere güvenmek zorunda kalır. ROTAGUARD AI, Operasyonel Yapay Zekâ dersi kapsamında ticari SaaS kalitesinde tasarlanmış olup üç temel hedefe odaklanır:
+Karayolu taşımacılığında sevkiyat gecikmeleri çoğu zaman geç fark edilir ve operasyon ekipleri şeffaf olmayan tahminlere güvenmek zorunda kalır. YOLNEXA Intelligence, ticari SaaS kalitesinde tasarlanmış olup üç temel hedefe odaklanır:
 
-1. **Şeffaf ve Denetlenebilir Sayısal Risk Hesabı:** Trafik, hava durumu, araç arızası, rota geçmişi ve **sürücü 4,5 saat kesintisiz sürüş / 45 dakika zorunlu mola kuralını** Gemini’den tamamen bağımsız deterministik bir motorla (`RG-RISK-1.1`) hesaplamak.
-2. **İnsan Onaylı Yapay Zekâ Karar Desteği:** Hesaplanmış deterministik çıktıları n8n Webhook üzerinden Google Gemini’ye yorumlatarak profesyonel Türkçe operasyonel aksiyon önerileri üretmek; yapay zekânın sayısal skoru veya varış tahminini değiştirmesini teknik olarak engellemek.
-3. **Kalıcı Operasyon Takibi:** Sevkiyat, araç, sürücü, risk analizi geçmişi, operasyonel uyarı ve AI öneri kararlarını SQLite + Prisma ORM üzerinde kalıcı biçimde yönetmek.
+1. **Predict — Şeffaf ve Denetlenebilir Sayısal Risk Hesabı:** Trafik, hava durumu, araç arızası, rota geçmişi ve **sürücü 4,5 saat kesintisiz sürüş / 45 dakika zorunlu mola kuralını** Gemini’den tamamen bağımsız deterministik bir motorla (`RG-RISK-1.1`) hesaplamak.
+2. **Prevent — İnsan Onaylı Yapay Zekâ Karar Desteği:** Hesaplanmış deterministik çıktıları n8n Webhook üzerinden Google Gemini’ye yorumlatarak profesyonel Türkçe operasyonel aksiyon önerileri üretmek; yapay zekânın sayısal skoru veya varış tahminini değiştirmesini teknik olarak engellemek.
+3. **Perform — Kalıcı Operasyon Takibi:** Sevkiyat, araç, sürücü, risk analizi geçmişi, operasyonel uyarı ve AI öneri kararlarını SQLite + Prisma ORM üzerinde kalıcı biçimde yönetmek.
 
 ---
 
@@ -33,9 +38,9 @@ Karayolu taşımacılığında sevkiyat gecikmeleri çoğu zaman geç fark edili
   - Veritabanına yazmadan çalışan interaktif senaryo simülatörü ve `Zorunlu Mola` sütunlu analiz geçmişi.
 - **n8n + Google Gemini Önerileri (`/ai-onerileri`):** Deterministik çıktıları n8n Webhook’a ileten, n8n bağlı değilken sahte AI yanıtı üretmeden açık uyarı gösteren, kaynak ayrımını (`Canlı n8n + Gemini` vs `Simülasyon Örneği`) ve insan onay akışını (`PENDING / APPROVED / IMPLEMENTED / REJECTED`) yöneten ekran.
 - **Canlı Lojistik Haritası (`/harita`):** Leaflet Türkiye haritası, API anahtarsız koyu filtreli ve standart OpenStreetMap katmanı, risk renkli işaretçiler, rota çizimi ve açık simülasyon konum bildirimi.
-- **Analitik ve Raporlama (`/raporlar`):** Tarih, risk kategorisi ve veri kaynağı filtreleri, veritabanı agregasyon grafikleri ve Windows Excel uyumlu UTF-8 BOM CSV dışa aktarımı.
+- **Analitik ve Raporlama (`/raporlar`):** Tarih, risk kategorisi ve veri kaynağı filtreleri, veritabanı agregasyon grafikleri ve Windows Excel uyumlu UTF-8 BOM CSV dışa aktarımı (`yolnexa-rapor-YYYY-MM-DD.csv`).
 - **Uyarı Merkezi (`/uyarilar`):** 5 uyarı tipi (`HIGH_DELAY_RISK`, `VEHICLE_BREAKDOWN`, `SEVERE_WEATHER`, `DEADLINE_APPROACHING`, `CRITICAL_SHIPMENT`) için kalıcı geçmiş, inceleme notu ve tekil/toplu inceleme yönetimi.
-- **URL Yönlendirme, 404 ve Performans:** Bağımlılıksız History API yönlendirmesi, bilinmeyen adresler için kontrollü Türkçe 404 ekranı, tüm modüllerde `React.lazy` + `Suspense` ve Vite `manualChunks` kod bölme (`27.93 kB` giriş yığını, 0 chunk boyut uyarısı).
+- **URL Yönlendirme, 404 ve Performans:** Bağımlılıksız History API yönlendirmesi, bilinmeyen adresler için kontrollü Türkçe 404 ekranı, tüm modüllerde `React.lazy` + `Suspense` ve Vite `manualChunks` kod bölme (`0` chunk boyut uyarısı).
 - **Güvenli Demo Sıfırlama:** 16 gerçekçi Türkiye lojistik demo sevkiyatı (`RG-2026-1001` – `RG-2026-1016`); varsayılan sıfırlamada kullanıcı kayıtlarını korur.
 
 ---
@@ -48,7 +53,7 @@ Karayolu taşımacılığında sevkiyat gecikmeleri çoğu zaman geç fark edili
 | **Backend** | Node.js (`22 LTS` CI / `20+` uyumlu), Express.js `4.22.3`, TypeScript `5.9.3` (strict), Zod `3.25.76`, Helmet `8.3.0`, CORS `2.8.5`, `tsx 4.23.15` |
 | **Veritabanı & ORM** | SQLite + Prisma ORM `6.19.3` (`dev.db` geliştirme / izole `test.db` test ayrımı) |
 | **Test & CI** | Vitest `3.2.7`, Supertest `^7.0.0` (6 test dosyası, 38 test), GitHub Actions (`.github/workflows/ci.yml`) |
-| **Otomasyon & AI** | n8n Webhook + Google Gemini API (`gemini-2.0-flash`, iş akışı şablonu `n8n/rotaguard-ai-workflow.json`) — *canlı bağlantı opsiyoneldir ve kullanıcının kendi n8n/Gemini ortamında kurulur* |
+| **Otomasyon & AI** | n8n Webhook + Google Gemini API (`gemini-2.0-flash`, iş akışı şablonu `n8n/yolnexa-intelligence-workflow.json`) — *canlı bağlantı opsiyoneldir ve kullanıcının kendi n8n/Gemini ortamında kurulur* |
 
 ---
 
@@ -56,7 +61,7 @@ Karayolu taşımacılığında sevkiyat gecikmeleri çoğu zaman geç fark edili
 
 ```text
 ┌──────────────────────────────┐        REST API (/api/*)        ┌─────────────────────────────────────┐
-│   Frontend Kontrol Merkezi   │ ──────────────────────────────► │      Backend API (Express + TS)     │
+│   YOLNEXA Intelligence UI    │ ──────────────────────────────► │      Backend API (Express + TS)     │
 │  React 18 + Vite + Tailwind  │ ◄────────────────────────────── │  Zod Validation + Helmet + Errors   │
 │  Recharts + Leaflet + Router │           JSON / CSV            │  Deterministik Motor (RG-RISK-1.1)  │
 └──────────────────────────────┘                                 └──────────┬────────────────┬─────────┘
@@ -74,39 +79,40 @@ Karayolu taşımacılığında sevkiyat gecikmeleri çoğu zaman geç fark edili
 ### Proje Klasör Yapısı
 
 ```text
-rotaguard-ai/
-├── .github/workflows/ci.yml       # GitHub Actions CI (typecheck, izole test.db testleri, build)
-├── .env.example                   # Sahte yer tutuculu ortam değişkeni şablonu
-├── .gitignore                     # .env*, *.db, *.sqlite*, node_modules, dist, log koruması
-├── KONTRAT.md                     # Tek kaynaklı teknik sözleşme (V.1.0.3)
-├── LICENSE                        # MIT Lisansı
-├── CONTRIBUTING.md                # Açık kaynak katkı rehberi
-├── SECURITY.md                    # Güvenlik politikası ve bildirim süreci
-├── README.md                      # Proje dokümantasyonu
-├── package.json                   # Kök monorepo betikleri (v1.0.3)
+yolnexa/
+├── .github/workflows/ci.yml             # GitHub Actions CI (typecheck, izole test.db testleri, build)
+├── .env.example                         # Sahte yer tutuculu ortam değişkeni şablonu
+├── .gitignore                           # .env*, *.db, *.sqlite*, node_modules, dist, log koruması
+├── KONTRAT.md                           # Tek kaynaklı teknik sözleşme (V.1.0.3 — YOLNEXA Intelligence)
+├── LICENSE                              # MIT Lisansı
+├── CONTRIBUTING.md                      # Açık kaynak katkı rehberi
+├── SECURITY.md                          # Güvenlik politikası ve bildirim süreci
+├── README.md                            # Proje dokümantasyonu
+├── package.json                         # Kök monorepo betikleri (v1.0.3)
 ├── n8n/
-│   ├── rotaguard-ai-workflow.json # n8n'e içe aktarılabilir 7 düğümlü iş akışı
-│   └── WORKFLOW_SPEC.md           # Webhook ve Gemini JSON sözleşmesi
-├── metin/                         # Proje vizyonu, mimari, veritabanı, otomasyon, test planı ve sürüm notları
+│   ├── yolnexa-intelligence-workflow.json # n8n'e içe aktarılabilir 7 düğümlü iş akışı
+│   └── WORKFLOW_SPEC.md                 # Webhook ve Gemini JSON sözleşmesi
+├── metin/                               # Proje vizyonu, mimari, veritabanı, otomasyon, test planı ve sürüm notları
 ├── backend/
-│   ├── vitest.config.ts           # İzole test.db globalSetup + testEnv yapılandırması
+│   ├── vitest.config.ts                 # İzole test.db globalSetup + testEnv yapılandırması
 │   ├── prisma/
-│   │   ├── schema.prisma          # 7 normalleştirilmiş tablo (RG-RISK-1.1 alanları dahil)
-│   │   ├── migrations/            # Prisma SQL migrasyon geçmişi
-│   │   └── seed.ts                # 16 simülasyon demo sevkiyatı yükleyicisi
+│   │   ├── schema.prisma                # 7 normalleştirilmiş tablo (RG-RISK-1.1 alanları dahil)
+│   │   ├── migrations/                  # Prisma SQL migrasyon geçmişi
+│   │   └── seed.ts                      # 16 simülasyon demo sevkiyatı yükleyicisi
 │   └── src/
-│       ├── config/env.ts          # Zod env doğrulama + test ortamı dev.db koruma engeli
-│       ├── lib/                   # Prisma istemcisi, hata zarfı, Zod şemaları
-│       ├── services/              # riskEngine (RG-RISK-1.1), n8nService, alertService, demoService
-│       ├── routes/                # 8 REST API modülü (26 uç nokta)
-│       └── __tests__/             # 6 test dosyası (38 birim & API entegrasyon testi)
+│       ├── config/env.ts                # Zod env doğrulama + test ortamı dev.db koruma engeli
+│       ├── lib/                         # Prisma istemcisi, hata zarfı, Zod şemaları
+│       ├── services/                    # riskEngine (RG-RISK-1.1), n8nService, alertService, demoService
+│       ├── routes/                      # 8 REST API modülü (26 uç nokta)
+│       └── __tests__/                   # 6 test dosyası (38 birim & API entegrasyon testi)
 └── frontend/
-    ├── vite.config.ts             # /api proxy + manualChunks kod bölme
+    ├── public/                          # favicon.svg, logo-yolnexa.svg, logo-yolnexa-mark.svg
+    ├── vite.config.ts                   # /api proxy + manualChunks kod bölme
     └── src/
-        ├── App.tsx                # React.lazy, Suspense, History API yönlendirme ve 404
-        ├── lib/                   # API istemcisi, router, Türkçe formatlayıcılar, şehir koordinatları
-        ├── components/            # AppShell, Sidebar, native <dialog>, Toast, KPI, Rozetler
-        └── features/              # 7 operasyon modülü
+        ├── App.tsx                      # React.lazy, Suspense, History API yönlendirme ve 404
+        ├── lib/                         # API istemcisi, router, Türkçe formatlayıcılar, şehir koordinatları
+        ├── components/                  # AppShell, Sidebar, YolnexaLogo, native <dialog>, Toast, KPI, Rozetler
+        └── features/                    # 7 operasyon modülü
 ```
 
 ---
@@ -123,8 +129,8 @@ rotaguard-ai/
 ### 1. Depoyu Klonlama ve Bağımlılıkları Kurma
 
 ```bash
-git clone https://github.com/<kullanici-veya-org>/rotaguard-ai.git
-cd rotaguard-ai
+git clone https://github.com/denizkok/yolnexa.git
+cd yolnexa
 
 npm install
 npm install --prefix backend
@@ -180,8 +186,8 @@ npm run dev:frontend
 
 1. n8n’i başlatın (ör. `npx n8n` veya Docker üzerinden `http://localhost:5678`).
 2. n8n arayüzünde **Credentials → Add Credential → Google Gemini (PaLM) API** bölümüne kendi `GEMINI_API_KEY` anahtarınızı kaydedin.
-3. **Workflows → Import from File** ile [`n8n/rotaguard-ai-workflow.json`](./n8n/rotaguard-ai-workflow.json) dosyasını içe aktarın.
-4. `Google Gemini API Analizi` düğümünde oluşturduğunuz kimlik bilgisini seçin; üretim kullanımı için Webhook düğümünde **Header Auth** (`X-Rotaguard-Api-Key`) tanımlayın ve iş akışını **Active** yapın.
+3. **Workflows → Import from File** ile [`n8n/yolnexa-intelligence-workflow.json`](./n8n/yolnexa-intelligence-workflow.json) dosyasını içe aktarın.
+4. `Google Gemini API Analizi` düğümünde oluşturduğunuz kimlik bilgisini seçin; üretim kullanımı için Webhook düğümünde **Header Auth** (`X-Yolnexa-Api-Key`) tanımlayın ve iş akışını **Active** yapın.
 5. Webhook URL’sini `backend/.env` dosyasındaki `N8N_WEBHOOK_URL` (ve varsa `N8N_API_KEY`) alanına girip backend’i yeniden başlatın.
 
 > **Önemli:** n8n bağlı değilken uygulama tüm deterministik modülleriyle sorunsuz çalışır. Canlı AI analizi istendiğinde sistem sahte çıktı üretmez; deterministik analizi kaydeder ve açık bağlantı uyarısı döndürür.
@@ -202,7 +208,7 @@ npm run build
 ```
 
 - **Test Veritabanı İzolasyonu:** `npm run test` her koşuda `backend/prisma/test.db` oluşturur, migrasyonları uygular, 38 testi yürütür ve bitişte `test.db`’yi temizler. `backend/prisma/dev.db` testler tarafından asla açılmaz veya değiştirilmez (`assertSafeDatabaseUrlForRuntime` koruması).
-- **Sürekli Entegrasyon (CI):** [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) her `push` ve `pull_request` olayında sabitlenen Node.js `22` sürümü üzerinde kurulum, `prisma generate`, backend/frontend `typecheck`, izole `test.db` testleri ve production `build` adımlarını doğrular.
+- **Sürekli Entegrasyon (CI):** [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) her `push` ve `pull_request` olayında sabitlenen Node.js `22.14.0` sürümü üzerinde kurulum, `prisma generate`, backend/frontend `typecheck`, izole `test.db` testleri ve production `build` adımlarını doğrular.
 
 ---
 
@@ -217,7 +223,7 @@ Referans şablon: [`.env.example`](./.env.example) | Yerel çalışma dosyası: 
 | `FRONTEND_ORIGIN` | `backend/.env` | `http://localhost:5173` | Üretim ortamı CORS izni |
 | `DATABASE_URL` | `backend/.env` | `file:./dev.db` | Geliştirme SQLite yolu *(test ortamında yoksayılır, izole `test.db` zorunludur)* |
 | `N8N_WEBHOOK_URL` | `backend/.env` | `""` (boş) | Opsiyonel canlı n8n Webhook URL’si |
-| `N8N_API_KEY` | `backend/.env` | `""` (boş) | Opsiyonel `X-Rotaguard-Api-Key` başlık anahtarı |
+| `N8N_API_KEY` | `backend/.env` | `""` (boş) | Opsiyonel `X-Yolnexa-Api-Key` (ve geriye uyumlu `X-Rotaguard-Api-Key`) başlık anahtarı |
 | `N8N_HEALTH_URL` | `backend/.env` | `""` (boş) | Opsiyonel özel n8n sağlık kontrolü adresi |
 | `N8N_TIMEOUT_MS` | `backend/.env` | `25000` | n8n HTTP istek zaman aşımı (`2000–120000 ms`) |
 | `RISK_LOW_MAX` | `backend/.env` | `29` | Düşük risk üst sınırı (`RISK_MEDIUM_MAX`’tan küçük olmalı) |

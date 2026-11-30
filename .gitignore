@@ -1,5 +1,5 @@
 # ==============================================================================
-# ROTAGUARD AI — Git Ignore Rules
+# YOLNEXA Intelligence — Git Ignore Rules
 # ==============================================================================
 
 # Dependencies
@@ -68,6 +68,9 @@ tmp/
 *.ntvs*
 *.njsproj
 *.sln
+
+# Local presentation & pitch assets (kept out of repository)
+sunum/
 
 # Operating System files
 .DS_Store

@@ -121,7 +121,7 @@ riskRouter.get(
         config,
         defaults: DEFAULT_RISK_CONFIG,
         parameterDisclaimer:
-          'Risk eşikleri (0–29 Düşük, 30–59 Orta, 60–100 Yüksek) ve faktör ağırlıkları bilimsel olarak doğrulanmış sabitler değildir; akademik prototip ve kurumsal kalibrasyon için yapılandırılabilir başlangıç parametreleridir.',
+          'Risk eşikleri (0–29 Düşük, 30–59 Orta, 60–100 Yüksek) ve faktör ağırlıkları bilimsel olarak doğrulanmış sabitler değildir; operasyonel prototip ve kurumsal kalibrasyon için yapılandırılabilir başlangıç parametreleridir.',
       },
     });
   })

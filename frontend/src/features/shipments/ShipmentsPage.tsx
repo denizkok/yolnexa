@@ -276,7 +276,7 @@ export function ShipmentsPage({
         >
           <table className="rg-table rg-table-responsive">
             <caption id={captionId} className="visually-hidden">
-              ROTAGUARD AI Sevkiyat Yönetim Tablosu ({shipments.length} kayıt)
+              YOLNEXA Intelligence Sevkiyat Yönetim Tablosu ({shipments.length} kayıt)
             </caption>
             <thead>
               <tr>

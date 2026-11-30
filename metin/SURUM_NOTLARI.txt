@@ -6,7 +6,7 @@ Kural: Yeni sürümler dosyanın üstüne veya altına kronolojik olarak eklenir
 
 Sürüm: V.1.0.1
 Tarih: 2026-11-30
-Durum: İlk Tam İşlevsel Akademik & Kurumsal Prototip Sürümü
+Durum: İlk Tam İşlevsel Kurumsal Prototip Sürümü
 
 [EKLENEN ÖZELLİKLER]
 - Kurumsal koyu lacivert kontrol merkezi tasarım sistemi (React, TypeScript, Vite, Tailwind CSS v4, Lucide ikonları).
@@ -107,3 +107,22 @@ Durum: Risk Motoru (RG-RISK-1.1), Test İzolasyonu ve Kalite İyileştirme Fazı
 - Canlı n8n + Google Gemini uçtan uca entegrasyonu kullanıcının kendi n8n/GEMINI_API_KEY ortamında doğrulanmayı beklemektedir (mock birim testleri canlı Gemini yerine geçmez).
 - Otomatik frontend bileşen / Playwright E2E test paketi, kullanıcı kimlik doğrulaması (AuthN/RBAC) ve API hız sınırlaması henüz eklenmemiştir.
 - KONTRAT.md kural gereği bu fazda değiştirilmedi; kullanıcı onayıyla RG-RISK-1.1 ve V.1.0.3 güncellemeleri sözleşmeye işlenebilir.
+
+
+--------------------------------------------------------------------------------
+
+Sürüm: V.1.0.4 (GitHub Açık Kaynak Yayını ve YOLNEXA Intelligence Marka Yenilemesi)
+Tarih: 2026-11-30
+Durum: Açık Kaynak Yayın + Kurumsal Marka Yenilemesi (YOLNEXA Intelligence)
+
+[MARKA YENİLEME — YOLNEXA INTELLIGENCE]
+- Ana Marka: YOLNEXA | Ürün Adı: YOLNEXA Intelligence | Slogan: Predict. Prevent. Perform. | Alan Adı Tercihi: yolnexa.ai
+- Özgün YOLNEXA vektör logo ve favicon varlıkları oluşturuldu (frontend/public/favicon.svg, logo-yolnexa.svg, logo-yolnexa-mark.svg, frontend/src/components/ui/YolnexaLogo.tsx).
+- Koyu lacivert, antrasit, turkuaz ve elektrik mavisi renk/tipografi tokenları güncellendi.
+- Frontend arayüzü, backend ürün kimliği (product: "YOLNEXA Intelligence"), CSV rapor dosya adı (yolnexa-rapor-YYYY-MM-DD.csv), proje tanımlayıcıları (package.json), CI iş akışı (YOLNEXA Intelligence CI) ve n8n iş akışı şablonu (n8n/yolnexa-intelligence-workflow.json) yenilendi.
+- Geriye dönük API uyumluluğu için n8nService.ts hem X-Yolnexa-* hem mevcut X-Rotaguard-* başlıklarını korur.
+- README.md, KONTRAT.md, CONTRIBUTING.md, SECURITY.md, LICENSE (MIT korundu) ve metin/ belgeleri yeni marka kimliğiyle senkronize edildi.
+
+[KORUNAN TEKNİK ALTYAPI]
+- RG-RISK-1.1 deterministik risk motoru, 4,5 sa (270 dk) / 45 dk zorunlu mola kuralı, SQLite dev.db ve 16 demo sevkiyatı, Prisma migrasyon geçmişi, backend/.env ve 38 otomatik backend testi davranış değişikliği olmadan korundu.
+- Canlı n8n + Google Gemini uçtan uca entegrasyonu, AuthN/RBAC, API rate-limiting ve otomatik frontend E2E testleri henüz uygulanmamış alanlar olarak açıkça belgelendi.

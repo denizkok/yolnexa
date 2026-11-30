@@ -207,11 +207,14 @@ export async function requestGeminiAnalysisViaN8n(
   try {
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
+      'X-Yolnexa-Version': payload.version,
+      'X-Yolnexa-Request-Id': payload.requestId,
       'X-Rotaguard-Version': payload.version,
       'X-Rotaguard-Request-Id': payload.requestId,
     };
 
     if (apiKey) {
+      headers['X-Yolnexa-Api-Key'] = apiKey;
       headers['X-Rotaguard-Api-Key'] = apiKey;
     }
 
